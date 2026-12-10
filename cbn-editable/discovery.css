@@ -1,0 +1,59 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #131c37; background: white; font-family: Arial, Helvetica, sans-serif; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #f4b025; outline-offset: 2px; }
+svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon-library { position: absolute; width: 0; height: 0; }
+.device {
+  position: relative; width: 436px; height: 887px; margin: 15px auto 3px; padding: 16px 12px 17px 18px;
+  border-radius: 61px; border: 2px solid #505963;
+  background: linear-gradient(100deg, #080c11, #3b4651 6%, #080a0e 11%, #0b0d11 89%, #505963 98%, #07080b);
+  box-shadow: inset 0 0 0 2px #97a4af, inset 0 0 0 5px #191e26, 0 2px 4px #2834484a;
+}
+.speaker { position: absolute; top: 5px; left: calc(50% - 24px); width: 48px; height: 3px; border-radius: 5px; background: #303a44; }
+.display { position: relative; height: 100%; overflow: hidden; border-radius: 43px; background: #fff; }
+.status { height: 43px; padding: 9px 21px 3px 20px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: #111; }
+.camera { width: 25px; height: 25px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #192538, #020305 65%); }
+.status-right { margin-left: auto; font-size: 14px; }
+.brandbar { height: 42px; display: flex; align-items: center; gap: 27px; padding: 0 22px 4px 21px; }
+.brand { display: inline-flex; align-items: center; margin-right: auto; font-size: 22px; letter-spacing: -1px; }
+.brand svg { width: 23px; height: 25px; margin-right: 1px; color: #007dbd; stroke: none; }
+.brand span { color: #0088ce; }
+.notification { position: relative; color: #0079b5; }
+.notification b { position: absolute; top: -7px; right: -8px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #f24b51; color: white; font-size: 11px; }
+.account { height: 72px; padding: 7px 20px; color: white; background: linear-gradient(110deg, #0d7db9, #0872b3); }
+.account div { margin: 1px 0 4px; font-size: 17px; }
+.account small { font-size: 11px; line-height: 14px; display: block; }
+.account-badge { float: right; margin-top: 10px; padding: 5px 9px; border-radius: 5px; color: #075486; background: white; font-size: 11px; font-weight: 700; }
+.bill { height: 38px; padding: 0 19px; background: linear-gradient(90deg, #005f96, #005487); color: white; display: flex; align-items: center; gap: 17px; font-size: 15px; }
+.bill svg:last-child { margin-left: auto; width: 13px; }
+.content { position: relative; padding: 25px 11px 0; background: radial-gradient(ellipse at 106% 11%, #c5eaff, #f9fdff 34%, white 65%); }
+.content h1 { margin: 0 7px 3px; font-size: 27px; letter-spacing: -.65px; }
+.intro { margin: 0 7px 19px; font-size: 14px; line-height: 16px; color: #414855; }
+.offer { display: block; margin-bottom: 14px; overflow: hidden; border: 1px solid #d6e9f6; border-radius: 13px; box-shadow: 0 2px 4px #123e6317; }
+.art { position: relative; isolation: isolate; height: 151px; color: white; padding: 9px 18px; background: linear-gradient(112deg, #112749 12%, #09518a 100%); overflow: hidden; }
+.art img { position: absolute; inset: 0 0 0 auto; height: 100%; width: 203px; object-fit: fill; z-index: -1; }
+.games .art { height: 129px; background: linear-gradient(112deg, #0760a8, #0076c6 53%, #69cafa); }
+.games .art img { width: 201px; }
+.offer-brand { display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 700; }
+.offer-brand svg { width: 21px; height: 22px; stroke-width: 2.3; }
+.art h2 { margin-top: 6px; font-size: 19px; line-height: 20px; letter-spacing: .03px; }
+.perks { position: absolute; bottom: 13px; left: 17px; display: flex; align-items: center; gap: 12px; }
+.perks span { display: flex; align-items: center; gap: 5px; font-size: 7.4px; line-height: 9px; }
+.perks svg { width: 21px; height: 21px; }
+.games .perks { bottom: 11px; gap: 12px; }
+.offer-footer { height: 46px; display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 3px 9px 4px 16px; background: #fbfdff; }
+.offer-footer strong, .benefits strong { display: block; font-size: 13px; line-height: 16px; }
+.offer-footer small, .benefits small { display: block; font-size: 11px; line-height: 13px; color: #424d59; }
+.cta { display: flex; align-items: center; gap: 3px; flex: none; padding: 7px 9px 7px 12px; border-radius: 7px; background: linear-gradient(#087ad7, #0050ae); color: white; font-size: 12px; font-weight: 700; }
+.cta svg { width: 11px; height: 12px; }
+.benefits { display: flex; align-items: center; gap: 13px; height: 55px; padding: 0 14px; border-radius: 12px; background: linear-gradient(110deg, #e4f4fe, #edf6ff); }
+.benefits > svg:first-child { color: #0276b6; width: 34px; height: 34px; padding-right: 10px; box-sizing: content-box; border-right: 1px solid #97c8e7; }
+.benefits > svg:last-child { margin-left: auto; color: #086bc0; width: 15px; }
+.bottom-nav { position: absolute; left: 0; right: 0; bottom: 0; height: 63px; display: flex; justify-content: space-around; padding-top: 13px; border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 -2px 9px #152d4d16; }
+.bottom-nav > * { display: flex; align-items: center; flex-direction: column; gap: 3px; min-width: 54px; font-size: 10px; color: #535963; }
+.bottom-nav a { color: #007ab2; }
+.bottom-nav svg { width: 18px; height: 18px; }
+.bottom-nav .registration i { background: #0076b5; color: white; display: grid; place-items: center; width: 39px; height: 39px; margin-top: -21px; border-radius: 50%; }
+.bottom-nav .registration svg { width: 24px; height: 24px; stroke: none; }

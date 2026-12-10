@@ -1,0 +1,32 @@
+:root {
+  --cbn-frame-track: 650px;
+  --cbn-frame-width: 643;
+  --cbn-frame-height: 1362;
+}
+body { container-type: inline-size; }
+:is(.cbn-frame-space, [data-screen] .stage) {
+  position: relative;
+  width: var(--cbn-frame-track);
+  min-width: 0;
+  height: 1408px;
+  margin: 0 auto;
+  zoom: min(1, calc(100cqw / var(--cbn-frame-track)));
+}
+.cbn-frame-space > .device,
+[data-screen] .stage > .phone {
+  position: absolute;
+  top: 8px;
+  left: 3px;
+  margin: 0;
+  transform-origin: top left;
+}
+.cbn-frame-space > .device {
+  transform: scale(calc(var(--cbn-frame-width) / 436), calc(var(--cbn-frame-height) / 887));
+}
+[data-screen] .stage {
+  display: block;
+  padding: 0;
+}
+[data-screen] .stage > .phone {
+  transform: scale(calc(var(--cbn-frame-width) / 438), calc(var(--cbn-frame-height) / 920));
+}

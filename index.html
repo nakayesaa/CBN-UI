@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBN, Pasar Games &amp; DramaHits</title>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #182439; }
+    nav {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      z-index: 2;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+      background: #f3f7fb;
+      border: 1px solid #dce5ee;
+      border-right: 0;
+      border-radius: 11px 0 0 11px;
+    }
+    nav button {
+      padding: 7px 9px;
+      border: 1px solid #dce5ee;
+      border-radius: 7px;
+      background: white;
+      color: inherit;
+      font: 13px Arial, Helvetica, sans-serif;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    @media (max-width: 760px) {
+      nav {
+        top: auto;
+        bottom: 0;
+        transform: none;
+        flex-direction: row;
+        border-bottom: 0;
+        border-radius: 11px 0 0;
+      }
+      main { padding-bottom: 52px; }
+    }
+    button[aria-pressed="true"] { background: #075e9a; border-color: #075e9a; color: white; }
+    button:focus-visible { outline: 2px solid #075e9a; outline-offset: 2px; }
+    section { overflow-x: auto; }
+    iframe { display: block; width: 100%; border: 0; }
+    #cbn iframe { max-width: 1500px; height: min(1408px, calc(100vw * 1408 / 650)); margin-inline: auto; }
+    #pasar-games .mobile-screens { min-width: 1426px; height: 964px; }
+    #pasar-games .laptop-screen { min-width: 960px; max-width: 1536px; aspect-ratio: 3 / 2; margin-inline: auto; }
+    #dramahits iframe { min-width: 930px; height: 898px; }
+    #pasar-games .laptop-screen { min-width: 0; min-height: 660px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Pilih grup screen">
+    <button type="button" data-group="all" aria-controls="cbn pasar-games dramahits" aria-pressed="false">Semua</button>
+    <button type="button" data-group="cbn" aria-controls="cbn" aria-pressed="true">CBN</button>
+    <button type="button" data-group="pasar-games" aria-controls="pasar-games" aria-pressed="false">Pasar Games</button>
+    <button type="button" data-group="dramahits" aria-controls="dramahits" aria-pressed="false">DramaHits</button>
+  </nav>
+  <main>
+    <section id="cbn" aria-label="diCBN">
+      <iframe name="cbn-flow" src="cbn-ecosystem/index.html?screen=home" title="CBN"></iframe>
+    </section>
+    <section id="pasar-games" aria-label="Pasar Games" hidden>
+      <iframe class="mobile-screens" src="cbn-ecosystem/index.html" title="Pasar Games Mobile"></iframe>
+      <iframe class="laptop-screen" src="pasargames-laptop/index.html" title="Pasar Games Laptop"></iframe>
+    </section>
+    <section id="dramahits" aria-label="DramaHits" hidden>
+      <iframe src="DramaHits-two-screen-source/dramahits-ui/index.html" title="DramaHits" loading="lazy"></iframe>
+    </section>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('[data-group]');
+    const groups = document.querySelectorAll('main section');
+
+    function showGroup(groupName) {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.group === groupName));
+      }
+      for (const group of groups) {
+        group.hidden = groupName !== 'all' && group.id !== groupName;
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function showGroupFromUrl() {
+      const groupName = location.hash.slice(1);
+      const match = [...buttons].find(button => button.dataset.group === groupName);
+      showGroup(match?.dataset.group ?? 'cbn');
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        history.replaceState(null, '', '#' + button.dataset.group);
+        showGroup(button.dataset.group);
+      });
+    }
+    window.addEventListener('hashchange', showGroupFromUrl);
+    showGroupFromUrl();
+  </script>
+</body>
+</html>

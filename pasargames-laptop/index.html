@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pasar Games | Prototype Laptop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="laptop">
+    <div class="lid">
+      <div class="camera" aria-hidden="true"></div>
+      <main class="screen">
+        <header class="site-header">
+          <a href="./" class="brand"><img src="assets/brand.webp" alt=""><span>PASAR<br>GAMES</span></a>
+          <nav aria-label="Navigasi Pasar Games">
+            <button type="button" data-focus-search>Top Up <i class="chevron"></i></button>
+            <button type="button" data-focus-search>Voucher <i class="chevron"></i></button>
+            <button type="button" data-demo="Security">Security</button>
+            <button type="button" data-category="promo">Promo</button>
+            <button type="button" data-demo="Berita">Berita</button>
+          </nav>
+          <button class="header-search" type="button" data-focus-search aria-label="Cari"><i class="magnifier"></i></button>
+        </header>
+
+        <section class="hero" aria-label="Turnamen CGC MLBB">
+          <img class="hero-art" src="assets/tournament.webp" alt="">
+          <div class="hero-copy">
+            <div class="event-brands"><span class="brand"><img src="assets/brand.webp" alt=""><span>PASAR<br>GAMES</span></span><img class="cgc" src="assets/cgc.webp" alt="CGC Esports"></div>
+            <h1>CGC MLBB <strong>TOURNAMENT</strong></h1>
+            <p>Turnamen Mobile Legends: Bang Bang terbesar<br>dari PasarGames, bersama ekosistem CBN Fiber &amp; DramaHits.</p>
+            <div class="event-details">
+              <button type="button" data-demo="Pendaftaran CGC MLBB">Open Regist</button>
+              <span>3–16 Des 26</span>
+              <span>📍 WEC – ICE BSD, Tangerang</span>
+            </div>
+            <div class="partners">Supported by: <b>◕ CBN<span>fiber</span></b><b><i>▶</i> DramaHits</b></div>
+          </div>
+          <div class="prize"><b>PRIZEPOOL:</b><strong>RP 2.000.000</strong><span>(E-WALLET + VC PG)</span></div>
+          <div class="registration">
+            <strong>SCAN PENDAFTARAN</strong>
+            <img src="assets/qr.webp" alt="Kode QR pendaftaran pada referensi">
+            <span>bit.ly/cgcmlbbdes</span>
+          </div>
+          <button class="hero-arrow prev" type="button" aria-label="Banner sebelumnya">‹</button>
+          <button class="hero-arrow next" type="button" aria-label="Banner berikutnya">›</button>
+          <div class="dots" aria-label="Pilihan banner">
+            <button type="button" aria-label="Banner 1" aria-pressed="true"></button>
+            <button type="button" aria-label="Banner 2" aria-pressed="false"></button>
+            <button type="button" aria-label="Banner 3" aria-pressed="false"></button>
+          </div>
+        </section>
+
+        <div class="store">
+          <form class="search">
+            <i class="magnifier" aria-hidden="true"></i>
+            <input type="search" aria-label="Cari game, produk, atau voucher" placeholder="Cari game, produk, atau voucher...">
+            <button class="silver" type="submit">Cari</button>
+          </form>
+          <div class="categories" aria-label="Kategori game">
+            <button type="button" data-category="popular" aria-pressed="true"><span aria-hidden="true">♨</span> Populer</button>
+            <button type="button" data-category="recommended" aria-pressed="false"><span aria-hidden="true">☆</span> Rekomendasi Untukmu</button>
+            <button type="button" data-category="promo" aria-pressed="false"><span aria-hidden="true">◇</span> Promo Pilihan</button>
+          </div>
+          <div class="games">
+            <button class="game mlbb" type="button" data-game="Mobile Legends" data-tags="recommended promo" data-demo="Mobile Legends"><img src="assets/mobile-legends.webp" alt=""><span><img class="mlbb-mark" src="assets/mlbb-mark.webp" alt=""><strong>MOBILE<br>LEGENDS<small>BANG BANG</small></strong></span><i aria-hidden="true">›</i></button>
+            <button class="game free-fire" type="button" data-game="Free Fire" data-tags="recommended" data-demo="Free Fire"><img src="assets/free-fire.webp" alt=""><strong>FREE<span>ϟ</span>FIRE</strong><i aria-hidden="true">›</i></button>
+            <button class="game pubg" type="button" data-game="PUBG Mobile" data-tags="recommended" data-demo="PUBG Mobile"><img src="assets/pubg.webp" alt=""><strong><b>PUBG</b><small>MOBILE</small></strong><i aria-hidden="true">›</i></button>
+            <button class="game valorant" type="button" data-game="Valorant" data-tags="promo" data-demo="Valorant"><img src="assets/valorant.webp" alt=""><strong><b>◢</b> VALORANT</strong><i aria-hidden="true">›</i></button>
+            <p class="empty" hidden>Tidak ada game yang cocok.</p>
+          </div>
+
+          <section class="rebuy" aria-labelledby="rebuy-title">
+            <div class="rebuy-heading"><span aria-hidden="true">↶</span><div><h2 id="rebuy-title">Beli Lagi</h2><p>Top up lebih cepat<br>dari pembelian terakhir.</p></div></div>
+            <button class="rewards" type="button" data-demo="Cybro Rewards">♔ &nbsp;Cybro Rewards</button>
+            <div class="history">
+              <article><img class="mlbb-mark" src="assets/mlbb-mark.webp" alt=""><div><b>Mobile Legends</b><p>257 Diamond</p></div><button class="silver" type="button" data-demo="Mobile Legends · 257 Diamond">Beli Lagi</button></article>
+              <article><i class="fire-icon" aria-hidden="true">F</i><div><b>Free Fire</b><p>355 Diamond</p></div><button class="silver" type="button" data-demo="Free Fire · 355 Diamond">Beli Lagi</button></article>
+              <article><i class="pubg-icon" aria-hidden="true">PUBG</i><div><b>PUBG Mobile</b><p>660 UC</p></div><button class="silver" type="button" data-demo="PUBG Mobile · 660 UC">Beli Lagi</button></article>
+              <button class="history-next" type="button" data-demo="Riwayat pembelian" aria-label="Lihat riwayat pembelian">›</button>
+            </div>
+          </section>
+
+          <section class="offers" aria-label="Paket Mobile Legends">
+            <button type="button" data-demo="86 Diamonds · Rp 20.000"><span class="offer-brand"><img class="mlbb-mark" src="assets/mlbb-mark.webp" alt=""><b>MOBILE<br>LEGENDS</b></span><span>86 Diamonds</span><strong>Rp 20.000</strong><small class="silver">Hemat 5%</small><img src="assets/diamond.webp" alt=""></button>
+            <button type="button" data-demo="257 Diamonds · Rp 58.000"><span class="offer-brand"><img class="mlbb-mark" src="assets/mlbb-mark.webp" alt=""><b>MOBILE<br>LEGENDS</b></span><span>257 Diamonds</span><strong>Rp 58.000</strong><small class="silver">Hemat 6%</small><img src="assets/chest-small.webp" alt=""></button>
+            <button type="button" data-demo="514 Diamonds · Rp 114.000"><span class="offer-brand"><img class="mlbb-mark" src="assets/mlbb-mark.webp" alt=""><b>MOBILE<br>LEGENDS</b></span><span>514 Diamonds</span><strong>Rp 114.000</strong><small class="silver">Hemat 7%</small><img src="assets/chest-medium.webp" alt=""></button>
+            <button type="button" data-demo="1.059 Diamonds · Rp 228.000"><span class="offer-brand"><img class="mlbb-mark" src="assets/mlbb-mark.webp" alt=""><b>MOBILE<br>LEGENDS</b></span><span>1.059 Diamonds</span><strong>Rp 228.000</strong><small class="silver">Hemat 8%</small><img src="assets/chest-large.webp" alt=""></button>
+          </section>
+        </div>
+        <p class="toast" role="status" hidden></p>
+      </main>
+    </div>
+    <div class="base" aria-hidden="true"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
