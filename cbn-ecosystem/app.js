@@ -47,13 +47,13 @@ if (screenRoute === 'home') {
   function showAd() {
     ad.hidden = false;
     underlying.forEach(element => { element.inert = true; });
-    start.classList.toggle('cbn-ring', !complete());
+    next.classList.toggle('cbn-ring', !complete());
     discovery.classList.remove('cbn-ring');
   }
 
   next.addEventListener('click', () => {
     ad.hidden = true;
-    start.classList.remove('cbn-ring');
+    next.classList.remove('cbn-ring');
     underlying.forEach(element => { element.inert = false; });
     discovery.classList.toggle('cbn-ring', !complete());
     headingLink.focus({ preventScroll: true });

@@ -30,3 +30,9 @@ body { container-type: inline-size; }
 [data-screen] .stage > .phone {
   transform: scale(calc(var(--cbn-frame-width) / 438), calc(var(--cbn-frame-height) / 920));
 }
+
+.cbn-ring,
+.cbn-ring:focus-visible {
+  outline: 5px dashed #d92332;
+  outline-offset: 3px;
+}
