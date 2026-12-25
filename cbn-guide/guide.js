@@ -11,10 +11,10 @@ const PAGES = {
     name: 'Beranda diCBN',
     next: ['Discover the Ecosystem', 'cbn-editable/discovery.html'],
     steps: [
-      { title: 'Selamat datang di VALUELOOP', text: 'Solusi ini menghubungkan hiburan dan gaming ke aplikasi diCBN. LOOP Connect menjadi pintu masuknya, LOOP Watch untuk DramaHits, dan LOOP Play untuk PasarGames.', how: 'Tekan Lanjut untuk mengikuti alurnya dari Beranda sampai checkout.' },
+      { title: 'Selamat datang di VALUELOOP', text: 'Solusi ini menghubungkan hiburan dan gaming ke aplikasi diCBN. LOOP Connect menjadi pintu masuknya, LOOP Watch untuk DramaHits, dan LOOP Play untuk PasarGames.', how: 'Tekan Lanjut untuk mengikuti alurnya dari Beranda sampai pesanan selesai.' },
       { at: '.home-hero', loop: WATCH, title: 'Aktifkan DramaHits VIP', text: 'Benefit VIP dari paket Fiber langsung terlihat di Beranda, jadi pelanggan tahu haknya.', how: 'Ketuk Aktifkan Sekarang untuk membuka halaman benefit.' },
       { at: '.ecosystem', loop: CONNECT, title: 'Semua layanan di satu tempat', text: 'PasarGames dan DramaHits bisa ditemukan dari aplikasi yang sudah dipakai pelanggan CBN.', how: 'Ketuk salah satu kartu untuk melihat pilihan layanan.' },
-      { at: ['.offer-heading', '.offer'], loop: PLAY, title: 'Penawaran khusus', text: 'Weekly Diamond Pass tampil di Beranda sebagai jalan pintas ke produk gaming.', how: 'Ketuk Beli Sekarang untuk masuk ke PasarGames.' }
+      { at: ['.offer-heading', '.offer', '.journey-demo'], loop: CONNECT, title: 'Penawaran ikut perilaku', text: 'Isinya mengikuti aktivitas terakhir pelanggan. Kalau ada pesanan bermasalah, promo ditahan dulu.', how: 'Setelah panduan, ketuk kondisi lain dan lihat penawarannya berubah.' }
     ]
   },
   discovery: {
@@ -36,10 +36,18 @@ const PAGES = {
   },
   activate: {
     name: 'Konfirmasi aktivasi',
-    next: ['Aplikasi DramaHits', 'DramaHits-two-screen-source/dramahits-ui/index.html?view=home'],
+    next: ['Masuk DramaHits', 'DramaHits-two-screen-source/dramahits-ui/index.html?view=login'],
     steps: [
       { at: '#vip-confirm .group', loop: CONNECT, title: 'Periksa akun dan biaya', text: 'Data pelanggan sudah terisi, dan biaya tambahannya Rp0.', how: 'Cek ID pelanggan dan status benefit.' },
       { at: '#vip-confirm .actions', loop: WATCH, title: 'Aktifkan, lalu menonton', text: 'Setelah aktivasi, tombol yang sama berubah menjadi Lanjut menonton.', how: 'Ketuk Aktifkan VIP, lalu Lanjut menonton.' }
+    ]
+  },
+  login: {
+    name: 'Masuk DramaHits',
+    next: ['Aplikasi DramaHits', 'DramaHits-two-screen-source/dramahits-ui/index.html?view=home'],
+    steps: [
+      { at: '#login .social.cbn', loop: CONNECT, title: 'Masuk dengan akun CBN', text: 'Pelanggan Fiber memakai akun CBN yang sudah ada, tanpa membuat akun baru.', how: 'Ketuk Masuk dengan CBN.' },
+      { at: '#login .benefit', loop: WATCH, title: 'Benefit Fiber saat masuk', text: 'Akses VIP juga ditawarkan di halaman masuk, sesuai paket Fiber pelanggan.', how: 'Ketuk Aktifkan Benefit CBN Fiber.' }
     ]
   },
   drama: {
@@ -59,16 +67,26 @@ const PAGES = {
     steps: [
       { at: '.gaming-content .search', loop: PLAY, title: 'Cari produk', text: 'Daftar produk langsung tersaring saat pelanggan mengetik.', how: 'Ketik nama game atau paket, misalnya Diamond.' },
       { at: '.gaming-content .tabs', loop: PLAY, title: 'Pilih game', text: 'Kategori membantu pelanggan melihat paket untuk satu game saja.', how: 'Geser deretan ini, lalu ketuk nama game.' },
-      { at: '.gaming-content .products', loop: PLAY, title: 'Bandingkan paket', text: 'Isi paket dan harga terlihat sebelum masuk ke checkout.', how: 'Ketuk paket yang mau dibeli.' }
+      { at: '.gaming-content .products', loop: PLAY, title: 'Bandingkan paket', text: 'Isi paket dan harga terlihat sebelum masuk ke checkout.', how: 'Ketuk paket yang mau dibeli.' },
+      { at: '.community', loop: PLAY, title: 'Komunitas dan reward', text: 'Pintu ke situs PasarGames: turnamen CGC, Beli Lagi, dan Cybro Rewards.', how: 'Ketuk kartu ini untuk membuka situsnya.' }
     ]
   },
   checkout: {
     name: 'Checkout PasarGames',
+    next: ['Status pesanan', ecosystem + 'order'],
     steps: [
       { at: '#gaming-checkout .cart-item', loop: PLAY, title: 'Atur jumlah paket', text: 'Total pesanan ikut berubah saat jumlahnya diganti.', how: 'Ketuk tanda + atau − untuk mengatur jumlah.' },
-      { at: '#gaming-checkout .account-fields', loop: PLAY, title: 'Isi akun game', text: 'Petunjuk di bawah kolom menjelaskan letak ID di dalam game, supaya top up tidak salah tujuan.', how: 'Isi ID sesuai profil game.' },
+      { at: '#gaming-checkout .account-fields', loop: PLAY, title: 'Cek nama akun', text: 'Nama akun muncul sebelum bayar, jadi top up tidak salah tujuan. ID yang tidak ditemukan tidak bisa lanjut.', how: 'Isi ID minimal 6 angka dan Zone ID, lalu cocokkan namanya.' },
       { at: '#gaming-checkout .methods', loop: PLAY, title: 'Pilih pembayaran', text: 'Tersedia QRIS, dompet digital, dan Virtual Account.', how: 'Pilih QRIS, atau buka grup lain untuk melihat pilihannya.' },
-      { at: '#gaming-checkout .checkout-footer', loop: PLAY, title: 'Periksa pesanan', text: 'Ringkasan menampilkan paket, akun tujuan, dan total. Pembayaran tidak diproses di prototipe ini.', how: 'Ketuk Periksa pesanan. Panduan selesai, silakan coba sendiri.' }
+      { at: '#gaming-checkout .checkout-footer', loop: PLAY, title: 'Periksa pesanan', text: 'Ringkasan menampilkan paket, nama akun, dan total. Pembayarannya hanya simulasi.', how: 'Ketuk Periksa pesanan, lalu Bayar sekarang.' }
+    ]
+  },
+  order: {
+    name: 'Status pesanan',
+    next: ['Situs PasarGames', 'pasargames-laptop/index.html'],
+    steps: [
+      { at: '#order-card', loop: PLAY, title: 'Lacak pesanan', text: 'Pembayaran dan pengiriman dipisah, jadi pelanggan tahu pesanannya sampai di mana.', how: 'Lihat tahap yang sedang diproses.' },
+      { at: '.order-buttons', loop: PLAY, title: 'Bantuan kalau ada kendala', text: 'Nomor pesanan ikut terkirim ke tim bantuan, dan pelanggan diberi tahu supaya tidak membayar dua kali.', how: 'Ketuk Lihat contoh pesanan tertunda, lalu Butuh bantuan.' }
     ]
   },
   laptop: {
@@ -77,15 +95,15 @@ const PAGES = {
       { at: '.laptop .hero', loop: PLAY, title: 'Turnamen komunitas', text: 'Turnamen CGC MLBB tampil paling atas untuk mengajak komunitas gaming ke PasarGames.', how: 'Klik panah atau titik untuk mengganti pilihan banner.' },
       { at: ['.store .search', '.store .categories'], loop: PLAY, title: 'Cari dan saring game', text: 'Pencarian dan kategori mempersempit daftar game.', how: 'Ketik nama game, atau klik Promo Pilihan.' },
       { at: '.store .games', loop: PLAY, title: 'Pilih game', text: 'Game yang tersedia tampil sebagai kartu besar.', how: 'Klik kartu game yang mau di-top up.' },
-      { at: '.store .rebuy', loop: PLAY, title: 'Beli lagi', text: 'Pembelian terakhir disimpan, jadi pelanggan tidak perlu mencari paket yang sama.', how: 'Klik Beli Lagi pada paket yang diinginkan.' },
-      { at: '.store .offers', loop: PLAY, title: 'Bandingkan paket', text: 'Jumlah diamond, harga, dan potongan terlihat berdampingan.', how: 'Klik paket yang paling cocok.' }
+      { at: '.store .rebuy', loop: PLAY, title: 'Beli lagi', text: 'Pembelian terakhir disimpan, jadi pelanggan tidak perlu mencari paket yang sama.', how: 'Klik Beli Lagi. Akun game terakhir langsung terisi di checkout.' },
+      { at: '.store .offers', loop: PLAY, title: 'Bandingkan paket', text: 'Jumlah diamond, harga, dan potongan terlihat berdampingan.', how: 'Klik paket yang paling cocok. Panduan selesai, silakan coba sendiri.' }
     ]
   }
 };
 
 const has = selector => document.querySelector(selector);
 const page = PAGES[document.documentElement.dataset.screen ||
-  (has('.discovery-layout') ? 'discovery' : has('#home.screen') ? 'drama' : has('.laptop') ? 'laptop' : '')];
+  (has('.discovery-layout') ? 'discovery' : 'singleLogin' in document.documentElement.dataset ? 'login' : has('#home.screen') ? 'drama' : has('.laptop') ? 'laptop' : '')];
 
 if (page) start(page);
 

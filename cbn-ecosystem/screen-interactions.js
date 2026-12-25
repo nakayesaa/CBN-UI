@@ -199,4 +199,5 @@ export function initializeScreen(screen, route) {
       if (descriptions[key]) sheet(...descriptions[key]);
     });
   }
+  return sheet;
 }

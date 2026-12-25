@@ -15,6 +15,8 @@ html, body { background: #161616; }
   width: min(100%, 390px);
 }
 [data-single-home] .login-phone { display: none; }
+[data-single-login] .stage { grid-template-columns: minmax(0, 1fr); width: min(100%, 390px); }
+[data-single-login] .phone:not(.login-phone) { display: none; }
 
 .stage > .phone {
   width: 100%;

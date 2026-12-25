@@ -54,3 +54,10 @@ for (const button of document.querySelectorAll('[data-demo]')) {
     toastTimer = setTimeout(() => { toast.hidden = true; }, 2400);
   });
 }
+
+// Paket dan Beli Lagi memakai checkout yang sama dengan diCBN.
+for (const button of document.querySelectorAll('[data-checkout]')) {
+  button.addEventListener('click', () => {
+    location.href = '../cbn-ecosystem/index.html?screen=checkout&product=' + button.dataset.checkout;
+  });
+}

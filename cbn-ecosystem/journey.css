@@ -1,0 +1,62 @@
+/* Cek akun game */
+#account-check { display: flex; align-items: center; gap: 8px; padding: 10px 11px; border-radius: 10px; background: #eef3f8; font-size: 12.5px; font-weight: 650; }
+#account-check::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #7b91a5; }
+#account-check[data-state="checking"]::before { animation: check-pulse .7s ease-in-out infinite alternate; }
+#account-check[data-state="found"] { background: #e5f6ed; color: #1d5a45; }
+#account-check[data-state="found"]::before { background: #168662; }
+#account-check[data-state="missing"] { background: #fdecec; color: #a01f2d; }
+#account-check[data-state="missing"]::before { background: #d43342; }
+@keyframes check-pulse { to { opacity: .25; } }
+.checkout-review #pay-order { margin-bottom: 8px; }
+#gaming-checkout #edit-checkout { background: #e7f0f9; color: #09578f; }
+
+/* Status pesanan */
+html:not([data-screen]) #order-status, [data-screen="order"] .phone:not(#order-status) { display: none; }
+#order-status .page { gap: 12px; padding: 6px 16px 24px; }
+#order-status :is(.order-card, .order-facts) { padding: 16px; border: 1px solid var(--cbn-line); border-radius: 16px; background: #fff; }
+#order-status .order-number { color: var(--cbn-muted); font-size: 12px; font-weight: 600; }
+#order-status h2 { margin: 4px 0; font-size: 21px; letter-spacing: -.03em; }
+#order-message { color: var(--cbn-muted); font-size: 13px; line-height: 1.45; }
+#order-steps { margin: 18px 0 0; padding: 0; list-style: none; }
+#order-steps li { position: relative; display: flex; justify-content: space-between; gap: 10px; min-height: 42px; padding-left: 32px; font-size: 13.5px; font-weight: 650; }
+#order-steps li:last-child { min-height: 20px; }
+#order-steps small { color: var(--cbn-muted); font-size: 12px; font-weight: 550; }
+#order-steps li::before { content: ""; box-sizing: border-box; position: absolute; z-index: 1; left: 0; top: -1px; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid #c4d1de; border-radius: 50%; background: #fff; }
+#order-steps li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 18px; bottom: 0; width: 2px; background: #d6e0ea; }
+#order-steps [data-state="done"]::before { content: "✓"; border-color: #168662; background: #168662; color: #fff; font-size: 12px; }
+#order-steps [data-state="done"]::after { background: #168662; }
+#order-steps [data-state="current"]::before { border: 6px solid var(--cbn-blue); }
+#order-steps [data-state="held"]::before { content: "!"; border-color: #d98a00; background: #d98a00; color: #fff; font-size: 13px; }
+#order-steps [data-state="held"] small { color: #8a5700; font-weight: 700; }
+#order-steps [data-state="waiting"] { color: var(--cbn-muted); }
+.order-facts { margin: 0; }
+.order-facts div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; font-size: 13px; }
+.order-facts div:first-child { padding-top: 0; }
+.order-facts div:last-child { padding-bottom: 0; }
+.order-facts div + div { border-top: 1px solid #e7eef5; }
+.order-facts dt { color: var(--cbn-muted); }
+.order-facts dd { margin: 0; text-align: right; font-weight: 700; overflow-wrap: anywhere; }
+.order-buttons { display: grid; gap: 8px; }
+[data-screen] .screen .order-buttons > * { display: grid; place-items: center; min-height: 46px; border-radius: 12px; background: #e3ecf6; color: #09578f; font-size: 14px; font-weight: 700; text-align: center; }
+[data-screen] .screen .order-buttons > :is(#order-again, .strong) { background: var(--cbn-blue); color: #fff; }
+[data-screen] .screen .order-buttons > #order-scenario { min-height: 40px; background: none; color: var(--cbn-muted); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
+.order-buttons > [hidden] { display: none !important; }
+
+/* Penawaran sesuai perilaku */
+.screen .panel.offer[data-signal="held"] { border-color: #ecc67c; background: #fff9ec; }
+.journey-reason { margin-top: 9px; color: var(--cbn-muted); font-size: 12px; line-height: 1.45; }
+.journey-reason b { color: var(--cbn-ink); }
+.journey-label { margin-top: 13px; color: var(--cbn-muted); font-size: 11.5px; font-weight: 650; }
+.journey-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+.journey-options button { min-height: 36px; padding: 6px 12px; border: 1px solid #cddae7; border-radius: 99px; background: #fff; color: #294967; font-size: 12px; font-weight: 650; }
+.journey-options [aria-pressed="true"] { border-color: var(--cbn-blue); background: #e3eefa; color: var(--cbn-blue); }
+
+/* Pintu ke situs PasarGames */
+.screen .community { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border-color: #24344a; border-radius: 16px; background: #131b26; }
+[data-screen] .screen .community { color: #fff; }
+.community img { flex: none; width: 62px; height: 42px; object-fit: contain; }
+.community div { flex: 1; min-width: 0; }
+.community h3 { font-size: 14px; }
+.community p { margin-top: 3px; color: #c4cfdb; font-size: 12px; line-height: 1.35; }
+.community .arrow { flex: none; color: #ffd600; }
+@media (prefers-reduced-motion: reduce) { #account-check::before { animation: none !important; } }

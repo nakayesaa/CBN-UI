@@ -1,3 +1,6 @@
+/* Jalan kembali ke aplikasi diCBN */
+.to-dicbn { flex: none; padding: 9px 14px; border: 1px solid #5b6470; border-radius: 99px; }
+
 /* HP dan tablet: tanpa bingkai laptop, isi disusun ulang supaya terbaca. */
 @media (max-width: 1099px) {
   body { background: #101315; }

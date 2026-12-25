@@ -1,5 +1,7 @@
-import { initializeScreen } from './screen-interactions.js?v=tabs';
-import { initializeCheckout } from './checkout.js?v=payment-sheet';
+import { initializeScreen } from './screen-interactions.js?v=journey';
+import { initializeCheckout } from './checkout.js?v=journey';
+import { initializeJourney } from './journey.js';
+import { initializeOrder } from './order.js';
 
 const route = document.documentElement.dataset.screen;
 
@@ -9,7 +11,8 @@ if (route) {
     pasargames: '.phone:nth-child(2)',
     dramahits: '.phone:nth-child(3)',
     activate: '#vip-confirm',
-    checkout: '#gaming-checkout'
+    checkout: '#gaming-checkout',
+    order: '#order-status'
   }[route]);
   const screen = phone.querySelector('.screen');
   const homePath = '?screen=home&preview=home';
@@ -37,7 +40,7 @@ if (route) {
     homeLink.classList.remove('selected');
     const back = screen.querySelector('[data-target="0"]');
     const confirming = route === 'activate';
-    const checkout = route === 'checkout';
+    const checkout = route === 'checkout' || route === 'order';
     linkTo(back, checkout ? '?screen=pasargames' : confirming ? dramaPath : discoveryPath)
       .setAttribute('aria-label', checkout ? 'Kembali ke Gaming PasarGames' : confirming ? 'Kembali ke DramaHits Access' : 'Kembali ke Discover the Ecosystem');
   }
@@ -55,6 +58,8 @@ if (route) {
     for (const button of screen.querySelectorAll('.see-all, .panel.offer')) {
       linkTo(button, '?screen=pasargames');
     }
+
+    initializeJourney(screen);
 
     const adKey = 'cbn-vip-ad-seen';
     const preview = new URLSearchParams(location.search).get('preview');
@@ -117,7 +122,8 @@ if (route) {
     initializeCheckout(screen);
   }
 
-  initializeScreen(screen, route);
+  const sheet = initializeScreen(screen, route);
+  if (route === 'order') initializeOrder(screen, sheet);
 } else {
   const phones = document.querySelectorAll('.phone');
   for (const button of document.querySelectorAll('[data-target]')) {
