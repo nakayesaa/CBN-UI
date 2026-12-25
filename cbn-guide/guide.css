@@ -46,9 +46,8 @@
   display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   background: #22384d; color: #fff; box-shadow: 0 0 0 2px #fff; font-size: 16px; line-height: 1;
 }
-.guide-fab.small .guide-ball { width: 40px; height: 40px; animation: none; opacity: .92; }
+.guide-fab.small .guide-ball { width: 44px; height: 44px; animation: none; box-shadow: 0 0 0 2px #fff, 0 6px 16px #102d4d4d; }
 .guide-fab.small .guide-ball span, .guide-fab.small :is(.guide-bubble, .guide-hide) { display: none; }
-.guide-fab.quiet .guide-bubble { display: none; }
 @keyframes guide-ring {
   0% { box-shadow: 0 8px 20px #0057ad59, 0 0 0 0 #0057ad73; }
   70%, 100% { box-shadow: 0 8px 20px #0057ad59, 0 0 0 15px #0057ad00; }

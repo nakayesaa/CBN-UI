@@ -102,7 +102,7 @@ function initializeGaming(screen, sheet) {
       tab.classList.toggle('selected', selected);
       tab.setAttribute('aria-pressed', String(selected));
       if (selected) {
-        const offset = tab.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
+        const offset = tab.getBoundingClientRect().left - tabs.getBoundingClientRect().left - parseFloat(getComputedStyle(tabs).paddingLeft);
         tabs.scrollLeft += offset * tabs.offsetWidth / tabs.getBoundingClientRect().width;
       }
     }

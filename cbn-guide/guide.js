@@ -254,10 +254,11 @@ function start({ name, steps: allSteps, next }) {
 
   if (sessionStorage.getItem('cbn-guide-small')) fab.classList.add('small');
   placeFab();
-  // Di ponsel, gelembung hilang sendiri supaya tidak menutupi isi layar.
+  // Di ponsel, tombol mengecil sendiri supaya tidak menutupi isi layar.
   setTimeout(() => {
-    if (innerWidth < 768) fab.classList.add('quiet');
-  }, 6000);
+    if (innerWidth < 768) fab.classList.add('small');
+    placeFab();
+  }, 5000);
 
   const url = new URL(location.href);
   if (url.searchParams.has('panduan')) {

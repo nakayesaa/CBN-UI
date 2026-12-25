@@ -1,0 +1,170 @@
+/* Lapisan akhir untuk layar diCBN: ukuran baca, target ketuk, menu tetap, dan layar 320px sampai laptop. */
+body { container-type: normal; }
+.stage .screen, .discovery-layout .display { box-shadow: 0 0 0 1px #d9e2ec, 0 10px 40px #1838581a; }
+button, a, summary, label { -webkit-tap-highlight-color: transparent; }
+:is(.screen, .display) :is(a, button:not(:disabled)):active { opacity: .8; }
+
+/* Fitur yang belum tersedia dibuat redup, bukan buram. */
+[data-screen] .screen :disabled, .discovery-layout .display button:disabled {
+  opacity: .62; filter: none; cursor: default;
+}
+[data-screen] .screen :is(.notify, .nav-item, .perk):disabled, .discovery-layout .display .bottom-nav button:disabled { opacity: 1; }
+.screen .perk:disabled .arrow { display: none; }
+
+/* Menu bawah dan tombol utama selalu terlihat */
+.screen > .bottom-nav, .discovery-layout .bottom-nav {
+  position: sticky; bottom: 0; z-index: 8; height: 74px; padding-block: 9px 11px;
+  align-items: center; border-radius: 0; box-shadow: 0 -1px 0 #dee6ef, 0 -6px 18px #162a420d;
+}
+.discovery-layout .bottom-nav > * { flex: 1 1 0; min-width: 0; gap: 5px; font-size: 11px; }
+.discovery-layout .bottom-nav svg { width: 23px; height: 23px; }
+.discovery-layout .bottom-nav .registration { position: relative; padding-top: 31px; }
+.discovery-layout .bottom-nav .registration i { position: absolute; top: -17px; width: 45px; height: 45px; margin: 0; }
+.discovery-layout .bottom-nav .registration svg { width: 28px; height: 28px; }
+.screen .nav-item, .screen .nav-item.register { font-size: 11px; }
+#gaming-checkout .checkout-footer, #vip-confirm .actions { position: sticky; bottom: 74px; z-index: 7; }
+#gaming-checkout .checkout-footer { padding: 8px 12px 22px; background: linear-gradient(transparent, var(--cbn-background) 24%); }
+#vip-confirm .actions { padding: 10px 16px 24px; }
+#vip-confirm .actions .primary, .checkout-action { min-height: 44px; font-size: 14px; }
+
+/* Header */
+.screen .brandbar .notify { width: 38px; height: 38px; }
+.screen .notify .count { width: 18px; height: 18px; font-size: 10px; }
+.screen .subbar h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.screen .powered { padding-right: 0; font-size: 10.5px; line-height: 13px; }
+.discovery-layout .display .discovery-back { margin-left: -4px; }
+
+/* Beranda */
+.screen .account, .screen .account-info { height: auto; }
+.screen .account-info { padding-bottom: 10px; }
+.screen .account-id { font-size: 12.5px; }
+.screen .address { font-size: 11px; white-space: normal; }
+.screen .active { font-size: 11px; }
+.screen .bill { height: 44px; }
+.screen .home-hero { height: 186px; }
+.screen .home-hero p { max-width: 172px; font-size: 12px; }
+.screen .home-hero .hero-cta { min-height: 34px; padding: 6px 13px; font-size: 12px; }
+.screen .home-hero .vip-tag small { font-size: 8.5px; }
+.screen .dots { height: 26px; gap: 8px; }
+.screen .dots button { position: relative; }
+.screen .dots button::after { content: ""; position: absolute; inset: -13px -4px; }
+.screen .ecosystem > p { font-size: 12px; white-space: normal; }
+[data-screen] .screen .eco-card, .screen .eco-card:nth-child(2) {
+  height: auto; min-height: 104px; padding: 11px 12px; justify-content: flex-start;
+}
+.screen .eco-card > svg { margin-bottom: 7px; }
+.screen .eco-card h3 { font-size: 14px; line-height: 18px; }
+.screen .eco-card p { font-size: 11px; line-height: 14px; }
+.screen .quick { height: 64px; }
+.screen .quick button { font-size: 11px; }
+.screen .quick svg { width: 21px; height: 21px; }
+.screen .offer-heading { gap: 12px; margin: 16px 0 8px; }
+.screen .offer-heading h2 { line-height: 1.25; }
+.screen .see-all { padding: 9px 0 9px 8px; font-size: 12px; }
+.screen .panel.offer { height: auto; min-height: 74px; padding: 9px; }
+.screen .offer-copy h3 { font-size: 13.5px; }
+.screen .offer-copy p { font-size: 11px; line-height: 14px; }
+.screen .buy { min-height: 34px; padding: 7px 11px; font-size: 11.5px; }
+.screen .cbn-promo-slide { padding: 16px; }
+.screen .cbn-promo-slide span, .screen .cbn-promo-slide p { font-size: 12px; line-height: 1.35; }
+.screen .cbn-promo-slide :is(a, button) { padding: 8px 12px; border-radius: 99px; font-size: 12px; }
+.screen .gaming-hero .cbn-promo-slide { padding: 9px 16px; }
+.screen .gaming-hero .cbn-promo-slide :is(a, button) { margin-top: 5px; padding: 6px 12px; }
+
+/* Discover the Ecosystem */
+.discovery-layout .content h1 { max-width: none; font-size: clamp(25px, 7.4vw, 29px); }
+.discovery-layout .display .intro { margin: 6px 0 16px; font-size: 13.5px; line-height: 1.4; }
+.discovery-layout .display .art { height: 190px; }
+.discovery-layout .display .games .art { height: 176px; }
+.discovery-layout .display .art img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 46%); mask-image: linear-gradient(90deg, transparent, #000 46%); }
+.discovery-layout .display .art::after {
+  content: ""; position: absolute; z-index: -1; inset: 45% 0 0; background: linear-gradient(transparent, #0a2140d9 75%);
+}
+.discovery-layout .display .art h2 { text-shadow: 0 1px 8px #0a214080; }
+.discovery-layout .perks { inset: auto 14px 12px 15px; gap: 12px; }
+.discovery-layout .perks span { font-size: 10.5px; line-height: 13px; }
+.discovery-layout .display .offer-footer { height: auto; min-height: 64px; padding-block: 10px; }
+.discovery-layout .offer-footer small, .discovery-layout .benefits small { margin-top: 2px; line-height: 14px; }
+.discovery-layout .cta { min-height: 36px; }
+.discovery-layout .benefits { height: auto; min-height: 64px; padding-block: 10px; }
+
+/* DramaHits Access */
+.screen .drama-intro { height: auto; padding-block: 12px 16px; }
+.screen .drama-intro p { margin: 4px 0 0; font-size: 13.5px; }
+.screen .drama-hero { height: 190px; }
+.screen .drama-hero::after {
+  content: ""; position: absolute; z-index: 3; inset: 55% 0 0; background: linear-gradient(transparent, #0a2140e6 70%);
+}
+.screen .drama-features { left: 14px; right: 12px; bottom: 12px; gap: 12px; }
+.screen .drama-features > div { font-size: 10.5px; line-height: 13px; }
+.screen :is(.drama-verified, .perk) { height: auto; min-height: 58px; }
+.screen .drama-verified > div:not(.verified-badge), .screen .drama-action > div { flex: 1; min-width: 0; }
+.screen .drama-verified p { font-size: 12px; }
+.screen .verified-badge { font-size: 11px; padding: 5px 8px; }
+.screen .drama-action { height: auto; min-height: 62px; }
+.screen .drama-action h3 { font-size: 17px; }
+.screen .drama-action p, .screen .perk p { font-size: 12px; line-height: 1.3; white-space: normal; }
+.screen .perk-copy { min-width: 0; }
+
+/* Konfirmasi aktivasi */
+#vip-confirm .activation-scroll { padding-inline: 16px; }
+#vip-confirm .group > div { min-height: 40px; font-size: 13px; }
+#vip-confirm .group .tag { font-size: 11px; }
+#vip-confirm details { padding: 0; font-size: 12.5px; }
+#vip-confirm details summary { padding: 13px 14px; cursor: pointer; }
+#vip-confirm details p { padding: 0 14px 13px; margin: 0; }
+
+/* PasarGames */
+.screen .trust-chip { font-size: 10.5px; line-height: 12px; }
+.screen .search { height: 44px; }
+.screen .search input { align-self: stretch; }
+.screen .tabs { gap: 7px; margin: 12px -16px 16px; padding: 2px 16px; scroll-padding-inline: 16px; }
+.screen .tab { height: 38px; padding: 0 12px; font-size: 12px; }
+.screen :is(.product, .product:first-child) { height: auto; min-height: 92px; }
+.screen .product img { height: 70px; }
+.screen .product-info { padding-right: 24px; }
+.screen .product p { font-size: 12px; }
+.screen .best { font-size: 10.5px; }
+.screen .product:first-child .product-info { padding-top: 15px; }
+.screen .product:first-child .product-info h3 { max-width: none; }
+.screen .gaming-content .verified { height: auto; min-height: 58px; }
+
+/* Checkout */
+.checkout-scroll { overflow: visible; }
+.cart-item p, .account-fields p, .methods small, .paybar-total span { font-size: 11.5px; }
+.account-fields label { font-size: 12px; }
+.account-fields input { height: 44px; padding-inline: 11px; font-size: 14px; }
+#gaming-checkout .account-fields label#zone-field { flex: 1 1 104px; }
+.account-fields input::placeholder { font-size: 14px; }
+.quantity button { width: 36px; height: 36px; }
+.quantity output { min-width: 20px; font-size: 14px; }
+.payment-option, .payment-group summary { min-height: 54px; }
+.payment-options .payment-option { min-height: 46px; }
+.methods input { width: 19px; height: 19px; }
+#gaming-checkout .checkout-review p, .review-details div { font-size: 12.5px; }
+#gaming-checkout .checkout-review .review-note { font-size: 11px; }
+
+/* iOS memperbesar layar kalau teks kolom di bawah 16px. */
+@media (pointer: coarse) {
+  .screen .search input, .account-fields input { font-size: 16px; }
+}
+/* Sisakan ruang supaya tombol panduan tidak menutupi isi terakhir. */
+@media (max-width: 767px) {
+  .screen > .page, .discovery-layout .content { padding-bottom: 64px; }
+}
+@media (max-width: 374px) {
+  .screen .powered, .screen .drama-features svg, .discovery-layout .perks svg { display: none; }
+  .screen .home-hero .mini-phone, .screen .drama-hero .mini-phone { right: -26px; }
+  .screen .home-hero h1 { font-size: 22px; }
+  .screen .drama-hero h2 { font-size: 19px; }
+  .screen .gaming-hero h2 { font-size: 17px; }
+  .screen .gaming-hero .hero-copy { padding-inline: 13px; }
+  .screen .trust-chip { padding: 5px; }
+  .screen .trust-chip svg { display: none; }
+  .discovery-layout .display .art h2 { font-size: 18px; }
+  .screen .diamond-box { width: 46px; }
+  .screen .product img { width: 84px; }
+  .screen .product:first-child .product-info { padding-top: 22px; }
+  .cart-item { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 8px; }
+  .cart-item img { width: 46px; }
+}

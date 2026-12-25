@@ -1,0 +1,84 @@
+/* HP dan tablet: tanpa bingkai laptop, isi disusun ulang supaya terbaca. */
+@media (max-width: 1099px) {
+  body { background: #101315; }
+  .laptop { width: auto; height: auto; zoom: 1; }
+  .lid { position: static; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .camera, .base, .hero-arrow, .header-search { display: none; }
+  .screen { height: auto; min-height: 100dvh; padding-bottom: 88px; overflow: visible; border-radius: 0; }
+
+  .site-header { height: auto; flex-wrap: wrap; gap: 4px 16px; padding: 12px 16px 0; }
+  .site-header nav { width: 100%; gap: 22px; overflow-x: auto; scrollbar-width: none; font-size: 14px; white-space: nowrap; }
+  .site-header nav button { flex: none; min-height: 44px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; height: auto; padding: 20px 16px 38px; isolation: isolate; }
+  .hero-art { z-index: -1; inset: 0; width: 100%; height: 100%; opacity: .42; }
+  .hero-copy, .prize, .registration { position: static; }
+  .hero-copy { grid-column: 1 / -1; }
+  .hero h1 { margin-top: 12px; font-size: clamp(34px, 10.5vw, 58px); line-height: .92; }
+  .hero h1 strong { transform: none; }
+  .hero-copy p { margin: 10px 0 12px; font-size: 14px; line-height: 1.45; }
+  .hero-copy p br { display: none; }
+  .event-details, .partners { flex-wrap: wrap; gap: 8px; }
+  .event-details > * { padding: 7px 12px; font-size: 13px; }
+  .event-details button { min-height: 40px; }
+  .partners { margin-top: 14px; font-size: 13px; }
+  .partners b, .partners b:first-of-type { margin: 0; font-size: 15px; }
+  .partners b + b { padding-left: 10px; }
+  .prize { width: auto; justify-content: start; justify-items: start; }
+  .prize b, .prize strong { transform: none; font-size: clamp(27px, 8vw, 40px); letter-spacing: -.3px; }
+  .prize span { font-size: 12px; }
+  .registration { width: 122px; }
+  .registration strong { font-size: 11px; }
+  .registration img { width: 92px; height: 92px; margin-block: 8px 5px; }
+  .registration span { font-size: 12px; }
+  .dots { bottom: 14px; gap: 14px; }
+  .dots button { position: relative; }
+  .dots button::after { content: ""; position: absolute; inset: -14px -7px; }
+
+  .store { width: auto; margin-top: 16px; padding-inline: 16px; }
+  .search { height: 48px; gap: 14px; margin: 0; padding-left: 16px; }
+  .search input { font-size: 16px; }
+  .search .magnifier { width: 18px; height: 18px; flex-basis: 18px; }
+  .search button { width: 76px; height: 48px; font-size: 15px; }
+  .categories { gap: 8px; margin: 14px -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
+  .categories button { flex: none; min-width: 0; height: 44px; padding: 6px 16px; font-size: 14px; }
+  .categories span { font-size: 18px; }
+  .games, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .games { height: auto; margin: 0; }
+  .game > span, .game > strong, .game.free-fire > strong { left: 12px; }
+  .game.free-fire > strong { font-size: 18px; }
+  .valorant strong { font-size: 16px; }
+  .game small { font-size: 9px; letter-spacing: .6px; }
+  .pubg small { font-size: 11px; }
+
+  .rebuy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; height: auto; padding: 16px; }
+  .rebuy-heading { padding-right: 128px; }
+  .rebuy p br { display: none; }
+  .rewards { top: 14px; min-height: 36px; padding-inline: 11px; font-size: 12px; }
+  .history { flex-direction: column; align-items: stretch; gap: 8px; }
+  .history article { flex: none; height: auto; min-height: 62px; padding-inline: 14px; }
+  .history .silver { min-height: 40px; padding-inline: 16px; font-size: 13px; }
+  .history-next { display: none; }
+
+  .offers button { height: auto; min-height: 150px; padding: 13px; align-content: start; }
+  .offers button > strong { font-size: 19px; }
+  .offers .silver { padding: 5px 12px; font-size: 12px; }
+  .offers button > img { right: 10px; top: auto; bottom: 10px; width: 56px; height: 50px; }
+  .toast { position: fixed; bottom: 84px; width: max-content; max-width: calc(100% - 32px); }
+}
+@media (max-width: 374px) {
+  .game i { display: none; }
+  .rebuy-heading { padding-right: 0; }
+  .rewards { position: static; justify-self: start; }
+  .history article { gap: 8px; padding-inline: 10px; }
+  .offers button > strong { font-size: 17px; }
+  .offers button > img { display: none; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .screen { max-width: 960px; margin-inline: auto; }
+  .games, .offers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .history { flex-direction: row; }
+  .history article { flex: 1; min-width: 0; gap: 8px; padding-inline: 10px; }
+  .history .silver { padding-inline: 10px; }
+  .hero { padding-inline: 24px; }
+}
