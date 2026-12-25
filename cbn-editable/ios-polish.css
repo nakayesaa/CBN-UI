@@ -1,0 +1,268 @@
+:root {
+  --cbn-blue: #0057ad;
+  --cbn-deep-blue: #00458b;
+  --cbn-ink: #112b43;
+  --cbn-muted: #526476;
+  --cbn-background: #f1f4f8;
+  --cbn-line: #dee6ef;
+  --cbn-radius-inset: 11px;
+  --cbn-radius-card: 16px;
+  --cbn-radius-feature: 21px;
+  --cbn-radius-sheet: 25px;
+  --cbn-card-shadow: 0 1px 2px #1838580c;
+  --cbn-feature-shadow: 0 4px 12px #173b5f14;
+  --cbn-sheet-shadow: 0 16px 38px #102d4d33;
+  --cbn-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[data-screen] .screen,
+.cbn-frame-space .display,
+.cbn-sheet {
+  color: var(--cbn-ink);
+  font-family: var(--cbn-font);
+  background: var(--cbn-background);
+}
+.status { color: #102035; font-variant-numeric: tabular-nums; }
+.status-icons { display: flex; align-items: center; gap: 3px; margin-left: auto; }
+.status-icons svg { width: 14px; height: 14px; }
+.screen .brandbar { gap: 12px; }
+.screen .notify {
+  display: grid; place-items: center;
+  width: 35px; height: 35px;
+  border-radius: 50%; color: var(--cbn-blue); background: #e3ebf4;
+}
+.screen .notify svg { width: 19px; height: 19px; }
+.screen .notify .count {
+  top: -2px; right: -3px; width: 16px; height: 16px;
+  border: 1.5px solid var(--cbn-background);
+  background: #d43342; font-size: 9px;
+}
+
+/* Keep account status secondary to the benefit and discovery actions. */
+.screen .account {
+  height: 116px; margin: 2px 16px 0; border-radius: var(--cbn-radius-feature);
+  background: #fff; color: var(--cbn-ink);
+  box-shadow: var(--cbn-card-shadow);
+}
+.screen .account-info { height: 77px; padding: 11px 14px 5px; }
+.screen .account-name { margin-bottom: 4px; font-size: 17px; font-weight: 720; }
+.screen .account-name svg { color: #64758a; }
+.screen .account-id { font-size: 12px; line-height: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.screen .address { color: var(--cbn-muted); font-size: 10px; line-height: 15px; }
+.screen .active {
+  right: 13px; top: 13px; padding: 4px 8px; border-radius: 99px;
+  color: #22604b; background: #e5f6ed; font-size: 10px; font-weight: 700;
+}
+.screen .active i { width: 6px; height: 6px; background: #168662; }
+.screen .bill {
+  height: 39px; padding: 0 13px; gap: 9px; border-top: 1px solid #edf1f5;
+  border-radius: 0; background: #fff; color: #233c54; font-size: 13px; font-weight: 650;
+}
+.screen .bill svg { width: 16px; height: 16px; color: #567089; }
+.screen .bill svg:first-child path:first-child { fill: #54728c; }
+
+.screen .home-content { padding: 15px 16px 0; }
+.screen .home-hero {
+  height: 177px; border-radius: var(--cbn-radius-feature);
+  background: #003e7c;
+  box-shadow: var(--cbn-feature-shadow);
+}
+.screen .home-hero .hero-copy { padding: 14px 15px; }
+.screen .home-hero .hero-swoosh { opacity: .55; }
+.screen .home-hero .hero-swoosh.second { display: none; }
+.screen .home-hero h1 {
+  max-width: 194px; margin: 7px 0 6px;
+  font-size: 25px; line-height: .99; letter-spacing: -.045em; font-weight: 750;
+}
+.screen .home-hero p { max-width: 151px; color: #dfebf8; font-size: 11px; line-height: 1.25; }
+.screen .home-hero .mini-phone { right: 17px; top: 18px; width: 132px; }
+.screen .home-hero .hero-cta {
+  margin-top: 8px; padding: 6px 10px; border-radius: 99px;
+  background: var(--cbn-blue); color: #fff; font-size: 11px;
+}
+.screen .home-hero .vip-tag { border-radius: var(--cbn-radius-inset); font-weight: 700; }
+
+.screen .ecosystem {
+  height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.screen .ecosystem .section-title { font-size: 20px; line-height: 1.15; letter-spacing: -.045em; }
+.screen .ecosystem > p { margin: 4px 0 9px; color: var(--cbn-muted); font-size: 11px; }
+.screen .eco-grid { gap: 8px; }
+[data-screen] .screen .eco-card, .screen .eco-card:nth-child(2) {
+  height: 84px; padding: 9px 11px; border-radius: var(--cbn-radius-card);
+  background: var(--cbn-blue); color: #fff; border: 1px solid transparent;
+  box-shadow: var(--cbn-card-shadow);
+}
+.screen .eco-card > svg {
+  width: 27px; height: 27px; padding: 5px; border-radius: 8px;
+  background: #fff; color: var(--cbn-blue); margin-bottom: 3px;
+}
+.screen .eco-card:nth-child(2) { background: var(--cbn-deep-blue); }
+.screen .eco-card:nth-child(2) > svg { color: var(--cbn-deep-blue); background: #fff; }
+.screen .eco-card h3 { font-size: 13px; line-height: 16px; font-weight: 700; }
+.screen .eco-card h3 svg { color: #fff; }
+.screen .eco-card p { font-size: 9px; line-height: 11px; color: #f0f6ff; }
+.screen .eco-card p br { display: none; }
+.screen .watermark { display: none; }
+
+.screen .quick {
+  height: 56px; margin-top: 11px; padding: 3px 0;
+  border: 1px solid var(--cbn-line); border-radius: var(--cbn-radius-card); background: #fff; box-shadow: none;
+}
+.screen .quick button {
+  border: 0; color: #475d70; font-size: 10px;
+}
+.screen .quick svg { width: 19px; height: 19px; color: #4b708b; }
+.screen .offer-heading { margin: 14px 0 7px; }
+.screen .offer-heading h2 { font-size: 16px; letter-spacing: -.035em; }
+.screen .panel.offer {
+  height: 68px; padding: 7px; border-radius: var(--cbn-radius-card);
+  border: 1px solid var(--cbn-line); box-shadow: var(--cbn-card-shadow);
+}
+.screen .diamond-box { width: 53px; height: 47px; border-radius: var(--cbn-radius-inset); }
+.screen .diamond-box svg { width: 38px; height: 33px; }
+.screen .offer-copy h3 { font-size: 13px; }
+.screen .offer-copy p { color: var(--cbn-muted); font-size: 10px; }
+.screen .buy { border-radius: 99px; background: var(--cbn-blue); color: #fff; }
+
+/* Use the same destination hierarchy when entering Discovery and Gaming. */
+.display > header { background: var(--cbn-background); }
+.screen .subbar .cbn-back, .display .discovery-back {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; min-width: 40px; min-height: 42px;
+  border: 0; border-radius: 10px;
+  color: var(--cbn-blue); background: transparent;
+}
+.screen .subbar .cbn-back { margin-inline-start: -6px; }
+.display .discovery-back {
+  gap: 2px; width: auto; margin: 0 0 0 11px; padding: 0 8px 0 4px;
+  font-size: 14px; font-weight: 620;
+}
+.screen .subbar .cbn-back svg, .display .discovery-back svg {
+  width: 20px; height: 20px; stroke-width: 2.25;
+}
+.cbn-back:focus-visible { outline-offset: 0; }
+.display .content { padding: 9px 17px 0; background: var(--cbn-background); }
+.display .content h1 {
+  max-width: 335px; margin: 0;
+  font-size: 33px; line-height: .99; letter-spacing: -.055em; text-wrap: balance;
+}
+.display .intro { margin: 8px 0 18px; color: var(--cbn-muted); line-height: 1.35; }
+.display .offer {
+  margin-bottom: 14px; border: 0; border-radius: var(--cbn-radius-feature);
+  background: #fff; box-shadow: var(--cbn-feature-shadow);
+}
+.display .art { height: 178px; padding: 13px 15px; background: #102a50; }
+.display .games .art { height: 161px; background: #125c98; }
+.display .art img { width: 57%; object-fit: cover; object-position: center right; }
+.display .art h2 { font-size: 20px; line-height: 1.08; letter-spacing: -.03em; }
+.display .offer-brand { font-size: 12px; }
+.display .offer-brand svg { width: 17px; height: 17px; }
+.display .offer-footer { height: 59px; padding: 8px 11px 8px 13px; background: #fff; }
+.display .offer-footer small { color: var(--cbn-muted); }
+.display .cta { border-radius: 99px; background: var(--cbn-blue); color: #fff; }
+.display .benefits {
+  background: #fff; border-radius: var(--cbn-radius-card); box-shadow: var(--cbn-card-shadow);
+}
+
+.screen .subbar {
+  height: 53px; gap: 9px; padding: 0 16px;
+  background: var(--cbn-background); color: var(--cbn-ink);
+}
+.screen .subbar h1 { font-size: 21px; letter-spacing: -.045em; }
+.screen .subbar .powered { background: transparent; color: #2f5c7d; }
+.screen .gaming-content { padding-inline: 16px; }
+.screen .gaming-hero { border-radius: var(--cbn-radius-feature); }
+.screen .search { background: #e4ebf3; border: 1px solid transparent; border-radius: var(--cbn-radius-inset); box-shadow: none; }
+.screen .search:focus-within { border-color: #438ebb; }
+.screen .search svg { color: #506a82; }
+.screen .tab { border: 0; border-radius: 99px; background: #e2ebf5; color: #294967; }
+.screen .tab.selected { background: var(--cbn-blue); color: white; }
+.screen .product {
+  border: 1px solid var(--cbn-line); border-radius: var(--cbn-radius-card); box-shadow: var(--cbn-card-shadow);
+}
+.screen .product .price { font-variant-numeric: tabular-nums; }
+.screen .verified { background: #e5f0f9; border-radius: 14px; }
+
+/* Match the original raised registration button across the tab bars. */
+.screen .reg-round, .display .bottom-nav .registration i {
+  border: 2px solid #fff;
+  background: var(--cbn-blue);
+  color: #fff;
+  box-shadow: 0 3px 8px #16498138;
+}
+
+/* The first-run prompt is a sheet with a distinct visual and action area. */
+.screen .cbn-ad-backdrop {
+  display: grid; align-items: end; padding: 0 15px 20px;
+  background: #12253d80;
+}
+.screen .cbn-ad-backdrop[hidden] { display: none; }
+.screen .cbn-ad {
+  min-height: 0; padding: 0; border: 0;
+  border-radius: var(--cbn-radius-sheet); background: white;
+  box-shadow: var(--cbn-sheet-shadow);
+}
+.screen .cbn-ad-art {
+  position: static; display: block; width: 100%; height: 132px;
+  object-fit: cover; object-position: center 39%;
+  border: 0; border-radius: 0; transform: none; box-shadow: none;
+}
+.screen .cbn-ad-copy { padding: 15px 17px 17px; }
+.screen .cbn-ad-brand { font-size: 12px; }
+.screen .cbn-ad h2 { margin: 5px 0 6px; font-size: 25px; line-height: 1.03; letter-spacing: -.04em; }
+.screen .cbn-ad p { max-width: none; margin-bottom: 12px; color: var(--cbn-muted); }
+.screen .cbn-ad-backdrop:focus { outline: none; }
+
+[data-screen] .screen .cbn-ad-close,
+.cbn-sheet .sheet-close {
+  position: absolute; z-index: 1; top: 3px; right: 4px;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #263f57;
+}
+.cbn-close-symbol {
+  display: block; position: relative;
+  width: 27px; height: 27px; border-radius: 50%;
+  background: #fffffff0; box-shadow: 0 1px 3px #122e4b29;
+}
+.cbn-sheet .cbn-close-symbol { background: #edf2f7; box-shadow: none; }
+.cbn-close-symbol::before, .cbn-close-symbol::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 10px; height: 1.6px; border-radius: 2px;
+  background: currentColor; transform: translate(-50%, -50%) rotate(45deg);
+}
+.cbn-close-symbol::after { transform: translate(-50%, -50%) rotate(-45deg); }
+[data-screen] .screen .cbn-ad-start {
+  display: block; width: 100%; padding: 10px 11px; border-radius: var(--cbn-radius-inset);
+  background: var(--cbn-blue); text-align: center;
+}
+.cbn-sheet {
+  border-radius: var(--cbn-radius-sheet); background: #fff; border: 1px solid var(--cbn-line);
+  box-shadow: var(--cbn-sheet-shadow);
+}
+.cbn-sheet .sheet-actions button, .cbn-sheet .sheet-actions a { border-radius: var(--cbn-radius-inset); }
+
+/* Keep access details grouped and give activation the strongest treatment. */
+.screen .drama-content { padding-inline: 16px; }
+.screen .drama-intro { padding-inline: 2px; }
+.screen .drama-intro .intro-art { display: none; }
+.screen .drama-hero { background: #102f54; border-radius: var(--cbn-radius-feature); }
+.screen .drama-verified, .screen .perk {
+  border: 1px solid var(--cbn-line); border-radius: var(--cbn-radius-card);
+  background: #fff; box-shadow: var(--cbn-card-shadow);
+}
+.screen .verified-badge { color: #22604b; background: #e5f6ed; border-radius: 99px; }
+.screen .drama-actions { margin: 16px 0 17px; gap: 8px; }
+.screen .drama-action { border: 1px solid transparent; background: var(--cbn-blue); border-radius: var(--cbn-radius-card); }
+.screen .drama-action.secondary { background: #e5effa; color: #075b9b; border-color: #d8e8f6; }
+.screen .perk-copy { border-left: 1px solid var(--cbn-line); }
+
+
+@media (hover: hover) {
+  [data-screen] .screen .cbn-ad-close:hover { background: transparent; }
+  .cbn-ad-close:hover .cbn-close-symbol, .sheet-close:hover .cbn-close-symbol { background: #fff; color: #0063ac; }
+  .screen .product:hover, .screen .eco-card:hover { border-color: #aac5dc; }
+  .screen .subbar .cbn-back:hover, .display .discovery-back:hover { background: #e4eff9; }
+}

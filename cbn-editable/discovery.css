@@ -57,3 +57,21 @@ svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColo
 .bottom-nav svg { width: 18px; height: 18px; }
 .bottom-nav .registration i { background: #0076b5; color: white; display: grid; place-items: center; width: 39px; height: 39px; margin-top: -21px; border-radius: 50%; }
 .bottom-nav .registration svg { width: 24px; height: 24px; stroke: none; }
+
+.discovery-title { display: flex; align-items: center; gap: 4px; margin: 0 7px 3px; }
+.discovery-title h1 { margin: 0; font-size: 25px; }
+.discovery-back {
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none;
+  border-radius: 8px; background: #e7f4fd; color: #0068a9;
+}
+.discovery-back svg { width: 15px; height: 15px; transform: rotate(180deg); }
+.offer:focus-visible { outline-offset: 1px; }
+@media (hover: hover) {
+  .offer:hover .cta { filter: brightness(1.12); }
+  .discovery-back:hover { background: #d7edfc; }
+}
+
+.display button:not(.cbn-sheet button) { border: 0; font-family: inherit; cursor: pointer; }
+.display .notification, .display .bottom-nav button { padding: 0; background: transparent; }
+.display .bill, .display .benefits { width: 100%; text-align: left; }
+.display button:focus-visible { outline: 3px solid #0983c4; outline-offset: 2px; }

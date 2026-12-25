@@ -31,8 +31,46 @@
 .cbn-ad h2 { margin: 9px 0 6px; font-size: 22px; line-height: 1.03; }
 .cbn-ad p { max-width: 156px; margin-bottom: 16px; font-size: 13px; line-height: 15px; }
 .cbn-ad-actions { display: flex; align-items: center; gap: 10px; }
-.cbn-ad-start, .cbn-ad-next {
+.cbn-ad-start {
   border-radius: 15px; padding: 7px 11px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap;
 }
 .cbn-ad-start { background: linear-gradient(#0d90cd, #005aab); color: #fff; }
-.cbn-ad-next { background: #eff9ff; color: #075c9e; border: 1px solid #83badb; }
+[data-screen] .screen .cbn-ad-close {
+  position: absolute; z-index: 1; top: 9px; right: 9px; width: 30px; height: 30px;
+  display: grid; place-items: center; border-radius: 50%; background: #edf9ff;
+  color: #075c9e; font-size: 23px; line-height: 1;
+}
+[data-screen] .screen .cbn-ad-close:hover { background: #fff; }
+
+[data-screen] .screen a { color: inherit; text-decoration: none; }
+[data-screen] .screen .hero-cta { color: #075ea9; width: fit-content; }
+[data-screen] .screen .see-all { color: #0066b2; }
+[data-screen] .screen .cbn-ad-start { color: #fff; }
+[data-screen] .screen :disabled { opacity: 1; }
+[data-screen] .screen a:focus-visible { outline: 2px solid #0585c9; outline-offset: 3px; border-radius: 6px; }
+[data-screen] .screen .nav-item[aria-current="page"] { color: #006bb4; }
+[data-screen="home"] .home-content .ecosystem { cursor: inherit; }
+.discovery-entry { display: flex; align-items: center; justify-content: space-between; }
+.discovery-entry::after { content: '›'; color: #006bb4; font-size: 22px; line-height: 17px; }
+@media (hover: hover) {
+  [data-screen] .eco-card:hover, [data-screen] .cbn-ad-start:hover { filter: brightness(1.08); }
+  [data-screen] .discovery-entry:hover { color: #006bb4; }
+}
+[data-screen] .screen .eco-card { color: white; }
+[data-screen] .screen .nav-item { color: #666b73; }
+
+.tabs { overflow-x: auto; scrollbar-width: none; min-width: 0; cursor: grab; user-select: none; }
+.tabs:active { cursor: grabbing; }
+.tabs img { pointer-events: none; }
+.gaming-empty { padding: 18px 12px; color: #465971; text-align: center; }
+.cbn-promo-slide { position: absolute; z-index: 5; inset: 0; padding: 11px 15px; color: white; background: #0b3663; }
+.cbn-promo-slide[hidden], .cbn-promo-slide [hidden], .gaming-empty[hidden] { display: none; }
+.cbn-promo-slide span { font-size: 10px; font-weight: 700; }
+.cbn-promo-slide h2 { margin: 4px 0; font-size: 18px; line-height: 1.1; }
+.cbn-promo-slide p { max-width: 230px; font-size: 11px; }
+[data-screen] .screen .cbn-promo-slide a, .cbn-promo-slide a, .cbn-promo-slide button {
+  display: inline-block; margin-top: 7px; padding: 5px 8px; border-radius: 6px; background: #e7f5ff; color: #07588a; font-size: 11px; font-weight: 700; text-decoration: none;
+}
+.promo-open > :not(.cbn-promo-slide) { visibility: hidden; }
+
+.gaming-hero .cbn-promo-slide { background: #0b3663 url("assets/gaming-rewards-promo.webp") center 50% / cover no-repeat; }

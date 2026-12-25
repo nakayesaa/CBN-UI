@@ -1,73 +1,92 @@
-document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.screen').querySelector('.toast');t.textContent=b.dataset.toast;t.hidden=false;clearTimeout(t._timer);t._timer=setTimeout(()=>t.hidden=true,2200)}));const screenRoute = document.documentElement.dataset.screen;
-const discoveryPath = '../cbn-editable/discovery.html';
-const phoneScreens = document.querySelectorAll('.phone');
-for (const button of document.querySelectorAll('[data-target]')) {
-  button.addEventListener('click', () => {
-    const target = button.dataset.target;
-    if (screenRoute) {
-      if (screenRoute === 'home' && button.closest('.ecosystem')) openDiscovery();
-      else if (target === '0') location.href = discoveryPath;
-      else location.href = '?screen=' + (target === '1' ? 'pasargames' : 'dramahits');
-      return;
+import { initializeScreen } from './screen-interactions.js?v=finish';
+
+const route = document.documentElement.dataset.screen;
+
+if (route) {
+  const phone = document.querySelector({
+    home: '.phone:first-child',
+    pasargames: '.phone:nth-child(2)',
+    dramahits: '.phone:nth-child(3)'
+  }[route]);
+  const screen = phone.querySelector('.screen');
+  const homePath = '?screen=home&preview=home';
+  const dramaPath = '?screen=dramahits';
+  const discoveryPath = '../cbn-editable/discovery.html';
+
+  function linkTo(button, url) {
+    const link = document.createElement('a');
+    for (const attr of button.attributes) {
+      if (attr.name === 'class' || attr.name === 'aria-label') {
+        link.setAttribute(attr.name, attr.value);
+      }
     }
-    phoneScreens[Number(target)].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  });
-}
-
-const tourKey = 'cbn-discovery-tour-complete';
-
-function openDiscovery() {
-  sessionStorage.setItem(tourKey, 'yes');
-  location.href = discoveryPath;
-}
-
-if (screenRoute === 'home') {
-  const home = phoneScreens[0].querySelector('.screen');
-  const discovery = home.querySelector('.ecosystem');
-  const title = discovery.querySelector('h2');
-  const headingLink = document.createElement('a');
-  headingLink.href = discoveryPath;
-  headingLink.textContent = title.textContent;
-  headingLink.addEventListener('click', event => {
-    event.preventDefault();
-    openDiscovery();
-  });
-  title.replaceChildren(headingLink);
-  discovery.addEventListener('click', event => {
-    if (!event.target.closest('a, button')) openDiscovery();
-  });
-
-  const ad = document.querySelector('#cbn-home-ad').content.firstElementChild.cloneNode(true);
-  const start = ad.querySelector('.cbn-ad-start');
-  const next = ad.querySelector('.cbn-ad-next');
-  const underlying = [...home.children];
-  home.append(ad);
-  const complete = () => sessionStorage.getItem(tourKey) === 'yes';
-
-  function showAd() {
-    ad.hidden = false;
-    underlying.forEach(element => { element.inert = true; });
-    next.classList.toggle('cbn-ring', !complete());
-    discovery.classList.remove('cbn-ring');
+    link.href = url;
+    link.append(...button.childNodes);
+    button.replaceWith(link);
+    return link;
   }
 
-  next.addEventListener('click', () => {
-    ad.hidden = true;
-    next.classList.remove('cbn-ring');
-    underlying.forEach(element => { element.inert = false; });
-    discovery.classList.toggle('cbn-ring', !complete());
-    headingLink.focus({ preventScroll: true });
-  });
-  start.addEventListener('click', () => sessionStorage.setItem(tourKey, 'yes'));
-  ad.addEventListener('keydown', event => {
-    if (event.key !== 'Tab') return;
-    event.preventDefault();
-    (document.activeElement === start ? next : start).focus();
-  });
-  showAd();
-  window.addEventListener('pageshow', event => {
-    if (event.persisted && complete()) showAd();
-  });
-}
+  const home = screen.querySelector('.nav-item.selected');
+  if (route === 'home') {
+    home.setAttribute('aria-current', 'page');
+  } else {
+    const homeLink = linkTo(home, homePath);
+    homeLink.classList.remove('selected');
+    linkTo(screen.querySelector('[data-target="0"]'), discoveryPath)
+      .setAttribute('aria-label', 'Kembali ke Discover the Ecosystem');
+  }
 
-document.querySelectorAll('.dots button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));let cat='all';const search=document.querySelector('.search input');function filter(){const q=search.value.toLowerCase();document.querySelectorAll('[data-product]').forEach(p=>p.hidden=(cat!=='all'&&p.dataset.product!==cat)||!p.textContent.toLowerCase().includes(q))}document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.category;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('selected',x===b));filter()}));search.addEventListener('input',filter);
+  if (route === 'home') {
+    const discovery = screen.querySelector('.ecosystem');
+    const heading = discovery.querySelector('h2');
+    const entry = document.createElement('a');
+    entry.href = discoveryPath;
+    entry.textContent = heading.textContent;
+    entry.className = 'discovery-entry';
+    heading.replaceChildren(entry);
+    for (const card of discovery.querySelectorAll('.eco-card')) linkTo(card, discoveryPath);
+    linkTo(screen.querySelector('.hero-cta'), dramaPath);
+    for (const button of screen.querySelectorAll('.see-all, .panel.offer')) {
+      linkTo(button, '?screen=pasargames');
+    }
+
+    const adKey = 'cbn-vip-ad-seen';
+    const preview = new URLSearchParams(location.search).get('preview');
+    const showAd = preview === 'ad' || (!preview && !sessionStorage.getItem(adKey));
+    if (showAd) {
+      const ad = document.querySelector('#cbn-home-ad').content.firstElementChild.cloneNode(true);
+      const content = [...screen.children];
+      content.forEach(element => { element.inert = true; });
+      screen.append(ad);
+
+      const start = ad.querySelector('.cbn-ad-start');
+      const close = ad.querySelector('.cbn-ad-close');
+      const rememberAd = () => sessionStorage.setItem(adKey, 'yes');
+      start.addEventListener('click', rememberAd);
+      close.addEventListener('click', rememberAd);
+      ad.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          close.click();
+        } else if (event.key === 'Tab') {
+          event.preventDefault();
+          const active = document.activeElement;
+          const next = active === ad ? (event.shiftKey ? start : close) : (active === start ? close : start);
+          next.focus();
+        }
+      });
+      if (!preview) ad.focus({ preventScroll: true });
+    }
+  }
+
+  initializeScreen(screen, route);
+} else {
+  const phones = document.querySelectorAll('.phone');
+  for (const button of document.querySelectorAll('[data-target]')) {
+    button.addEventListener('click', () => {
+      phones[Number(button.dataset.target)].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  }
+  for (const screen of document.querySelectorAll('.screen')) {
+    initializeScreen(screen, 'gallery');
+  }
+}

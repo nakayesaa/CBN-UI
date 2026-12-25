@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DramaHits — two screen prototype</title><link rel="stylesheet" href="style.css"></head><body>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DramaHits — two screen prototype</title><link rel="stylesheet" href="style.css"><script>
+if (new URLSearchParams(location.search).get('view') === 'home') document.documentElement.dataset.singleHome = '';
+</script>
+<style>
+[data-single-home] .stage { min-width: 0; padding-inline: 8px; }
+[data-single-home] .phone.login-phone { display: none; }
+</style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs></defs></svg>
 <main class="stage" aria-label="DramaHits screens">
 <article class="phone" aria-label="DramaHits Beranda"><div class="rim"></div><div class="speaker"></div><div class="side-key k1"></div><div class="side-key k2"></div><div class="screen home" id="home">

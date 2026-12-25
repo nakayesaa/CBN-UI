@@ -10,7 +10,7 @@ body { container-type: inline-size; }
   min-width: 0;
   height: 1408px;
   margin: 0 auto;
-  zoom: min(1, calc(100cqw / var(--cbn-frame-track)));
+  zoom: min(1, calc(100cqw / var(--cbn-frame-track)), calc(100dvh / 1408px));
 }
 .cbn-frame-space > .device,
 [data-screen] .stage > .phone {
@@ -31,8 +31,25 @@ body { container-type: inline-size; }
   transform: scale(calc(var(--cbn-frame-width) / 438), calc(var(--cbn-frame-height) / 920));
 }
 
-.cbn-ring,
-.cbn-ring:focus-visible {
-  outline: 5px dashed #d92332;
-  outline-offset: 3px;
+[data-screen] .screen :disabled,
+.cbn-frame-space .display :disabled,
+.cbn-frame-space .display button:disabled { cursor: default; }
+
+[data-screen] .screen a[href],
+.cbn-frame-space .display a[href] { cursor: pointer; }
+
+.cbn-sheet {
+  width: min(340px, calc(100% - 30px)); padding: 22px;
+  border: 1px solid #dce9f4; border-radius: 17px; background: #fff; color: #102840;
+  box-shadow: 0 12px 40px #0c274b40; font-family: Arial, sans-serif;
 }
+.cbn-sheet::backdrop { background: #142e50a6; }
+.cbn-sheet h2 { margin: 0 24px 10px 0; font-size: 21px; }
+.cbn-sheet p { color: #40566e; font-size: 14px; line-height: 1.45; }
+.sheet-close { position: absolute; top: 9px; right: 10px; width: 30px; height: 30px; text-align: center; background: #e9f3fb; border-radius: 8px; font-size: 22px; }
+[data-screen] .screen .sheet-actions a, .sheet-actions a, .sheet-actions button {
+  display: inline-block; margin-top: 14px; padding: 9px 12px; border-radius: 8px; background: #006fb3; color: #fff; text-decoration: none; font-weight: 700;
+}
+
+html[data-screen],
+html:has(.cbn-frame-space) { scrollbar-width: none; }
