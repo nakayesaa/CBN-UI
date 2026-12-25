@@ -33,7 +33,10 @@ body { container-type: inline-size; }
 
 [data-screen] .screen :disabled,
 .cbn-frame-space .display :disabled,
-.cbn-frame-space .display button:disabled { cursor: default; }
+.cbn-frame-space .display button:disabled {
+  cursor: default;
+  filter: blur(.55px);
+}
 
 [data-screen] .screen a[href],
 .cbn-frame-space .display a[href] { cursor: pointer; }
