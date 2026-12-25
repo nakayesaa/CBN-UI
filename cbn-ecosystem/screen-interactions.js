@@ -34,7 +34,7 @@ function createSheet(screen) {
       link.textContent = label;
       if (typeof action === 'string') {
         link.href = action;
-        if (action.includes('dramahits-ui')) {
+        if (action === '../dramahits/') {
           link.target = '_blank';
           link.rel = 'noopener';
         }
@@ -164,8 +164,6 @@ function initializePromos(screen, gaming) {
     } else {
       link.textContent = promo[4];
       link.href = target;
-      link.target = target.includes('dramahits-ui') ? '_blank' : '_self';
-      link.rel = 'noopener';
     }
   }
   dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
@@ -190,12 +188,12 @@ export function initializeScreen(screen, route) {
       if (key === 'DramaHits VIP aktif (simulasi)') {
         sheet('Aktifkan DramaHits VIP', 'Gunakan benefit DramaHits dari paket CBN Fiber.', 'Aktifkan', () => {
           button.querySelector('h3').textContent = 'VIP aktif';
-          sheet('DramaHits VIP aktif', 'Aktivasi berhasil di simulasi ini.', 'Buka DramaHits', '../DramaHits-two-screen-source/dramahits-ui/index.html?view=home');
+          sheet('DramaHits VIP aktif', 'Aktivasi berhasil di simulasi ini.', 'Buka DramaHits', '../dramahits/');
         });
         return;
       }
       if (key === 'Buka DramaHits (simulasi)') {
-        window.open('../DramaHits-two-screen-source/dramahits-ui/index.html?view=home', '_blank', 'noopener');
+        window.open('../dramahits/', '_blank', 'noopener');
         return;
       }
       if (descriptions[key]) sheet(...descriptions[key]);

@@ -1,4 +1,4 @@
-import { initializeScreen } from './screen-interactions.js?v=checkout';
+import { initializeScreen } from './screen-interactions.js?v=dramahits-link';
 import { initializeCheckout } from './checkout.js?v=payment-sheet';
 
 const route = document.documentElement.dataset.screen;
