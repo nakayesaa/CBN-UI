@@ -6,7 +6,8 @@ if (route) {
   const phone = document.querySelector({
     home: '.phone:first-child',
     pasargames: '.phone:nth-child(2)',
-    dramahits: '.phone:nth-child(3)'
+    dramahits: '.phone:nth-child(3)',
+    activate: '#vip-confirm'
   }[route]);
   const screen = phone.querySelector('.screen');
   const homePath = '?screen=home&preview=home';
@@ -32,8 +33,10 @@ if (route) {
   } else {
     const homeLink = linkTo(home, homePath);
     homeLink.classList.remove('selected');
-    linkTo(screen.querySelector('[data-target="0"]'), discoveryPath)
-      .setAttribute('aria-label', 'Kembali ke Discover the Ecosystem');
+    const back = screen.querySelector('[data-target="0"]');
+    const confirming = route === 'activate';
+    linkTo(back, confirming ? dramaPath : discoveryPath)
+      .setAttribute('aria-label', confirming ? 'Kembali ke DramaHits Access' : 'Kembali ke Discover the Ecosystem');
   }
 
   if (route === 'home') {
@@ -76,6 +79,30 @@ if (route) {
       });
       if (!preview) ad.focus({ preventScroll: true });
     }
+  }
+
+  const activationKey = 'cbn-drama-vip-activated';
+  if (route === 'dramahits') {
+    const action = screen.querySelector('.drama-action:not(.secondary)');
+    const activation = linkTo(action, '?screen=activate');
+    if (sessionStorage.getItem(activationKey)) {
+      activation.querySelector('h3').textContent = 'VIP Aktif';
+      activation.querySelector('p').textContent = 'Lihat status benefit DramaHits.';
+    }
+  } else if (route === 'activate') {
+    const activate = screen.querySelector('#activate-vip');
+    const watch = screen.querySelector('#open-activated-vip');
+    function showActivated() {
+      screen.querySelector('#activation-status').textContent = 'VIP Aktif';
+      activate.hidden = true;
+      watch.hidden = false;
+    }
+    if (sessionStorage.getItem(activationKey)) showActivated();
+    activate.addEventListener('click', () => {
+      sessionStorage.setItem(activationKey, 'yes');
+      showActivated();
+      watch.focus({ preventScroll: true });
+    });
   }
 
   initializeScreen(screen, route);

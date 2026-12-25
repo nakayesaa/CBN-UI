@@ -3,7 +3,9 @@
 .tabs{gap:5px}.tab{padding:0 7px;font-size:10.7px}.tab svg,.tab img{width:17px;height:17px}.product:first-child{height:100px}.product{height:84px}.products{gap:11px}.gaming-content .verified{margin-top:20px;height:54px}.drama-intro{height:97px}.drama-hero{height:175px}.drama-verified{margin-top:19px;height:55px}.drama-actions{margin:23px 2px 26px;gap:11px}.drama-action{height:58px}.perk{height:57px}.perks{gap:10px}.drama-hero .mini-phone{height:186px;right:18px;width:127px}.drama-features{gap:8px;font-size:8.5px}.drama-hero h2{font-size:21px;line-height:22px}.product:first-child .product-info h3{max-width:174px}
 
 [data-screen="pasargames"] .phone:not(:nth-child(2)),
-[data-screen="dramahits"] .phone:not(:nth-child(3)) { display: none; }
+[data-screen="dramahits"] .phone:not(:nth-child(3)),
+[data-screen="activate"] .phone:not(#vip-confirm),
+html:not([data-screen]) #vip-confirm { display: none; }
 
 [data-screen="home"] .phone:not(:first-child) { display: none; }
 [data-screen="home"] .home-content .ecosystem { cursor: pointer; }

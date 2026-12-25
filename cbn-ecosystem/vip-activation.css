@@ -1,0 +1,54 @@
+#vip-confirm { --ink: #152b42; --muted: #526579; --blue: #004b9b; --line: #e2eaf1; }
+#vip-confirm .activation-scroll { padding-top: 9px; }
+#vip-confirm .activation-hero .hero-copy { width: auto; padding: 0; }
+#vip-confirm .group { margin: 0; }
+#vip-confirm .actions {
+  padding: 9px 14px 16px; background: #fff; border-top: 1px solid var(--line);
+}
+#vip-confirm .actions .primary {
+  display: grid; place-items: center; width: 100%; min-height: 40px;
+  border: 0; border-radius: 10px; background: var(--blue); color: #fff;
+  font-size: 13px; font-weight: 700;
+}
+#vip-confirm .actions [hidden] { display: none; }
+#vip-confirm .activation-scroll { min-height: 0; flex: 1; overflow: auto; scrollbar-width: none; padding: 2px 14px 12px; }
+#vip-confirm .activation-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 149px;
+  display: flex;
+  align-items: flex-end;
+  padding: 13px;
+  border-radius: 20px;
+  background: #102c52;
+  color: #fff;
+}
+#vip-confirm .activation-hero img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% center; }
+#vip-confirm .activation-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #091b39f0, #0b203f99 52%, #102a4b18); }
+#vip-confirm .service { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; }
+#vip-confirm .service b { padding: 2px 5px; border-radius: 5px; color: #3c2d07; background: #ffdb70; font-size: 9px; }
+#vip-confirm .activation-hero h2 { margin-top: 6px; font-size: 25px; line-height: 1.02; letter-spacing: -.048em; }
+
+#vip-confirm .section { margin-top: 13px; }
+#vip-confirm .section h3 { margin: 0 0 6px 2px; font-size: 15px; letter-spacing: -.025em; }
+#vip-confirm .group, #vip-confirm .feature, #vip-confirm details { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+#vip-confirm .group { padding: 0 11px; }
+#vip-confirm .group > div { min-height: 31px; display: flex; justify-content: space-between; gap: 7px; align-items: center; font-size: 12px; }
+#vip-confirm .group > div + div { border-top: 1px solid #eef2f6; }
+#vip-confirm .group dt { color: var(--muted); }
+#vip-confirm .group dd { text-align: right; font-weight: 650; }
+#vip-confirm .numeric { font-variant-numeric: tabular-nums; }
+#vip-confirm .tag { display: inline-block; padding: 3px 7px; border-radius: 999px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+#vip-confirm .tag-blue { color: #fff; background: var(--blue); }
+#vip-confirm .tag-green { color: #196044; background: #e3f3eb; }
+#vip-confirm .feature { display: flex; align-items: center; gap: 8px; padding: 8px 9px; }
+#vip-confirm .feature-icon { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 8px; color: #fff; background: var(--blue); font-size: 12px; }
+#vip-confirm .feature strong { display: block; font-size: 12px; }
+#vip-confirm .feature p, #vip-confirm details p { color: var(--muted); font-size: 11px; line-height: 1.35; }
+#vip-confirm details { margin-top: 6px; padding: 7px 10px; }
+#vip-confirm details p { margin-top: 5px; }
+#vip-confirm summary { cursor: pointer; color: #105f9a; font-size: 11px; font-weight: 650; }
+
+
+[data-screen="dramahits"] .screen .drama-action:not(.secondary) { color: #fff; }
