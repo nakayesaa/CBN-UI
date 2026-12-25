@@ -1,18 +1,10 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DramaHits — two screen prototype</title><link rel="stylesheet" href="style.css"><script>
 if (new URLSearchParams(location.search).get('view') === 'home') document.documentElement.dataset.singleHome = '';
 </script>
-<style>
-html[data-single-home] { scrollbar-width: none; }
-[data-single-home] .stage {
-  width: 440px; height: 856px; min-width: 0; margin-inline: auto; padding: 8px 14px 24px;
-  justify-content: center;
-  zoom: min(1, calc(100vw / 440px), calc(100dvh / 856px));
-}
-[data-single-home] .phone.login-phone { display: none; }
-</style></head><body>
+<link rel="stylesheet" href="web-layout.css"></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs></defs></svg>
 <main class="stage" aria-label="DramaHits screens">
-<article class="phone" aria-label="DramaHits Beranda"><div class="rim"></div><div class="speaker"></div><div class="side-key k1"></div><div class="side-key k2"></div><div class="screen home" id="home">
+<article class="phone" aria-label="DramaHits Beranda"><div class="screen home" id="home">
 <header class="home-header"><div class="brand"><div class="dh-logo"><i></i><i></i><span>DH</span><b></b></div><strong>Drama<span>Hits</span></strong></div><button class="bell icon-button" aria-label="Notifikasi" data-toast="Tidak ada notifikasi baru"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M10 2h4"/></svg><i></i></button></header>
 <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg><label><span>Cari judul drama atau nama aktor</span><input type="search" aria-label="Cari judul drama atau nama aktor"></label></div>
 <nav class="tabs" aria-label="Kategori drama"><button class="selected">Untukmu</button><button>Terbaru</button><button>Daftar Peringkat</button><button>Kategori</button></nav>
@@ -27,7 +19,7 @@ html[data-single-home] { scrollbar-width: none; }
 <section class="today"><h2>Pilihan Untukmu Hari Ini</h2><div class="today-row"><button data-play="Anak Magang Penakluk Hati CEO"><img src="assets/today-one.webp" alt="Anak Magang Penakluk Hati CEO"></button><button data-play="Rahasia Jenderal Lumpuh"><img src="assets/today-two.webp" alt="Rahasia Jenderal Lumpuh"></button><button data-play="Cinta Pertama Sang CEO"><img src="assets/today-three.webp" alt="Cinta Pertama Sang CEO"></button></div></section>
 <nav class="bottom-nav"><button class="active"><svg viewBox="0 0 24 24"><path class="fill" d="m2 10 10-8 10 8v11h-7v-6H9v6H2z"/></svg><span>Beranda</span></button><button><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="m10 8 6 4-6 4z"/></svg><span>FYP</span></button><button><svg viewBox="0 0 24 24"><path d="M5 6h11v16l-5.5-4L5 22zM9 3h11v15"/></svg><span>Daftarku</span></button><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M5 19c1-6 13-6 14 0"/></svg><span>Profil</span></button></nav>
 <div class="toast" role="status"></div></div></article>
-<article class="phone login-phone" aria-label="DramaHits Masuk"><div class="rim"></div><div class="speaker"></div><div class="side-key k1"></div><div class="side-key k2"></div><div class="screen login" id="login">
+<article class="phone login-phone" aria-label="DramaHits Masuk"><div class="screen login" id="login">
 <div class="login-backdrop" aria-hidden="true"><div class="bg-poster bg1"><img src="assets/login-one.webp" alt=""><div class="bg-title">AKU<br><em>Dilamar</em><br>CEO KAYA</div></div><div class="bg-poster bg2"><img src="assets/login-two.webp" alt=""><div class="bg-title"><em>Mantan Suamiku</em><br>Top Miliarder</div></div><div class="bg-poster bg3"><img src="assets/login-three.webp" alt=""><div class="bg-title"><em>Janji Palsu</em><br>SANG<br>PENGKHIANAT</div></div><div class="bg-poster bg4"><img src="assets/login-four.webp" alt=""></div><div class="bg-poster bg5"><img src="assets/login-five.webp" alt=""></div><div class="bg-poster bg6"><img src="assets/login-six.webp" alt=""></div><div class="backdrop-fade"></div></div>
 <header class="login-header"><button class="back icon-button" aria-label="Kembali" data-toast="Kembali ke beranda"><svg viewBox="0 0 24 24"><path d="m10 4-8 8 8 8M2 12h21"/></svg></button><div class="brand login-brand"><div class="dh-logo"><i></i><i></i><span>DH</span><b></b></div><strong>Drama<span>Hits</span></strong></div></header>
 <div class="login-body"><h1>Masuk ke DramaHits</h1><p class="intro">Nikmati ribuan drama premium,<br>eksklusif untuk pelanggan CBN Fiber.</p>

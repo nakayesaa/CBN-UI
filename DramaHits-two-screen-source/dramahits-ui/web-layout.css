@@ -1,0 +1,51 @@
+html, body { background: #090909; }
+
+.stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 1120px);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0;
+  gap: 0;
+}
+
+[data-single-home] .stage { grid-template-columns: minmax(0, 1fr); }
+[data-single-home] .login-phone { display: none; }
+
+.stage > .phone {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.stage .screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: auto;
+  min-height: 100dvh;
+  padding: 16px;
+  border: 0;
+  border-radius: 0;
+}
+
+.home > :is(.home-header, .search, .tabs, .resume, .recommended, .collection, .today, .bottom-nav),
+.login > :is(.login-header, .login-body) {
+  position: relative;
+  inset: auto;
+}
+
+.home .tabs { gap: 12px; overflow-x: auto; }
+.home .poster-row { overflow-x: auto; }
+.home :is(.recommended, .today) { height: auto; }
+.home .bottom-nav { margin-top: auto; }
+.home .today-row button { flex: 1 1 0; min-width: 0; }
+.login .login-body h1, .login .terms { white-space: normal; }
+
+@media (max-width: 740px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+}

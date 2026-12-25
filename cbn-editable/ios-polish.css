@@ -24,7 +24,7 @@
 }
 
 [data-screen] .screen,
-.cbn-frame-space .display,
+:is(.cbn-frame-space, .discovery-layout) .display,
 .cbn-sheet {
   color: var(--cbn-ink);
   font-family: var(--cbn-font);

@@ -1,0 +1,103 @@
+:root {
+  --web-content-width: 960px;
+  --web-gutter: clamp(12px, 3vw, 28px);
+}
+
+html[data-screen] { scrollbar-width: auto; }
+
+body:has(.stage), body:has(.discovery-layout) { background: var(--cbn-background); }
+
+.stage, [data-screen] .stage {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  zoom: 1;
+  background: transparent;
+}
+
+.stage { flex-wrap: wrap; }
+
+.stage > .phone, [data-screen] .stage > .phone {
+  position: static;
+  flex: 1 1 360px;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.stage .screen, .discovery-layout .display {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.screen > :is(.page, .checkout-form, .activation-scroll, .actions),
+.discovery-layout .content {
+  width: 100%;
+  max-width: var(--web-content-width);
+  margin-inline: auto;
+}
+
+.screen > .page, .discovery-layout .content {
+  flex: 1 0 auto;
+  padding-bottom: var(--web-gutter);
+}
+
+.screen > :is(.brandbar, .subbar), .screen > .bottom-nav,
+.discovery-layout :is(header, .bottom-nav) {
+  padding-inline: max(var(--web-gutter), calc((100% - var(--web-content-width)) / 2));
+}
+
+.screen > .bottom-nav, .discovery-layout .bottom-nav {
+  position: static;
+  border-radius: 0;
+}
+
+.screen .brandbar { min-height: 58px; padding-block: 0; }
+.screen .toast { position: fixed; z-index: 12; }
+.screen .cbn-ad-backdrop:not([hidden]) {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: var(--web-gutter);
+}
+.screen .cbn-ad { width: min(100%, 420px); }
+.screen .review-scrim { position: fixed; }
+#gaming-checkout .screen .checkout-review {
+  position: fixed;
+  inset: auto var(--web-gutter) 12px;
+  max-width: 560px;
+  max-height: calc(100dvh - 24px);
+  margin-inline: auto;
+  overflow: auto;
+}
+
+.discovery-layout .content { padding-inline: var(--web-gutter); }
+.discovery-layout header { padding-block: 8px; }
+
+@media (min-width: 700px) {
+  .screen .products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screen .product { min-height: 100px; }
+  .discovery-layout .content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
+  }
+
+  .discovery-layout .content > :not(.offer) { grid-column: 1 / -1; }
+}
