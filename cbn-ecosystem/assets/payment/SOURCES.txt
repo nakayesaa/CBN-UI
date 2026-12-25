@@ -1,0 +1,7 @@
+Brand artwork from idn-finlogos 2.5.0
+https://github.com/hafidznoor/idn-finlogos
+https://cdn.jsdelivr.net/npm/idn-finlogos@2.5.0/dist/icons/
+
+The source collection licenses its assets under CC BY-NC 4.0.
+https://creativecommons.org/licenses/by-nc/4.0/
+The logos identify payment choices in this prototype.

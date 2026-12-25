@@ -115,6 +115,7 @@ function initializeGaming(screen, sheet) {
   search.addEventListener('input', filter);
   allowMouseDrag(tabs);
   for (const product of products) {
+    if (product.matches('a[href]')) continue;
     product.addEventListener('click', () => {
       const heading = product.querySelector('h3').innerText.replace(/\s+/g, ' ');
       const description = product.querySelector('.product-info p').textContent;

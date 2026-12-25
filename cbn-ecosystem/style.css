@@ -5,7 +5,8 @@
 [data-screen="pasargames"] .phone:not(:nth-child(2)),
 [data-screen="dramahits"] .phone:not(:nth-child(3)),
 [data-screen="activate"] .phone:not(#vip-confirm),
-html:not([data-screen]) #vip-confirm { display: none; }
+[data-screen="checkout"] .phone:not(#gaming-checkout),
+html:not([data-screen]) :is(#vip-confirm, #gaming-checkout) { display: none; }
 
 [data-screen="home"] .phone:not(:first-child) { display: none; }
 [data-screen="home"] .home-content .ecosystem { cursor: pointer; }

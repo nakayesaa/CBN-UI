@@ -1,4 +1,5 @@
-import { initializeScreen } from './screen-interactions.js?v=finish';
+import { initializeScreen } from './screen-interactions.js?v=checkout';
+import { initializeCheckout } from './checkout.js?v=payment-sheet';
 
 const route = document.documentElement.dataset.screen;
 
@@ -7,7 +8,8 @@ if (route) {
     home: '.phone:first-child',
     pasargames: '.phone:nth-child(2)',
     dramahits: '.phone:nth-child(3)',
-    activate: '#vip-confirm'
+    activate: '#vip-confirm',
+    checkout: '#gaming-checkout'
   }[route]);
   const screen = phone.querySelector('.screen');
   const homePath = '?screen=home&preview=home';
@@ -35,8 +37,9 @@ if (route) {
     homeLink.classList.remove('selected');
     const back = screen.querySelector('[data-target="0"]');
     const confirming = route === 'activate';
-    linkTo(back, confirming ? dramaPath : discoveryPath)
-      .setAttribute('aria-label', confirming ? 'Kembali ke DramaHits Access' : 'Kembali ke Discover the Ecosystem');
+    const checkout = route === 'checkout';
+    linkTo(back, checkout ? '?screen=pasargames' : confirming ? dramaPath : discoveryPath)
+      .setAttribute('aria-label', checkout ? 'Kembali ke Gaming PasarGames' : confirming ? 'Kembali ke DramaHits Access' : 'Kembali ke Discover the Ecosystem');
   }
 
   if (route === 'home') {
@@ -103,6 +106,15 @@ if (route) {
       showActivated();
       watch.focus({ preventScroll: true });
     });
+  }
+
+  if (route === 'pasargames') {
+    for (const button of screen.querySelectorAll('[data-product]')) {
+      const product = button.dataset.product;
+      linkTo(button, '?screen=checkout&product=' + product).dataset.product = product;
+    }
+  } else if (route === 'checkout') {
+    initializeCheckout(screen);
   }
 
   initializeScreen(screen, route);

@@ -1,0 +1,100 @@
+#gaming-checkout {
+  --checkout-blue: #0057ad;
+  --checkout-ink: #102d48;
+  --checkout-line: #d7e3ee;
+  --checkout-muted: #465e73;
+}
+#gaming-checkout .screen [hidden] { display: none; }
+.checkout-form { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.checkout-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; padding: 7px 16px 14px; }
+.checkout-scroll section, .checkout-scroll fieldset { margin: 0 0 18px; }
+.checkout-scroll h2, .checkout-scroll legend {
+  padding: 0; margin: 0 0 7px 1px; color: var(--checkout-ink);
+  font-size: 17px; font-weight: 800; letter-spacing: -.02em;
+}
+.checkout-scroll fieldset { border: 0; padding: 0; min-inline-size: 0; }
+.checkout-card { background: #fff; border: 1px solid var(--checkout-line); border-radius: 15px; }
+.cart-item { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px; }
+.cart-item img { width: 54px; height: 57px; object-fit: cover; border-radius: 9px; }
+.cart-item h3 { font-size: 14px; line-height: 1.17; font-weight: 800; letter-spacing: -.025em; }
+.cart-item p { margin: 3px 0 4px; color: var(--checkout-muted); font-size: 10px; font-weight: 600; }
+.cart-item strong { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.quantity { display: flex; align-items: center; gap: 4px; }
+.quantity button {
+  display: grid; place-items: center; width: 29px; height: 29px;
+  border-radius: 8px; background: #e7f0f9; color: #09578f; font-size: 17px; font-weight: 760;
+}
+.quantity button:disabled { color: #8297a8; }
+.quantity output { min-width: 16px; text-align: center; font-size: 12px; font-weight: 800; }
+.account-fields { display: flex; flex-wrap: wrap; gap: 8px; padding: 11px; }
+.account-fields label { display: flex; flex-direction: column; gap: 5px; flex: 2 1 120px; font-size: 11px; font-weight: 800; }
+.account-fields label#zone-field { flex: 1 1 70px; }
+.account-fields input {
+  display: block; min-width: 0; width: 100%; height: 36px; padding: 6px 8px;
+  border: 1px solid #cadbe9; border-radius: 8px; background: #f3f7fb; color: #152f46;
+  font-size: 12px; font-weight: 650;
+}
+.account-fields input::placeholder { color: #566f84; font-weight: 550; }
+.account-fields input:focus-visible { outline: 2px solid #508fc0; outline-offset: -1px; }
+.account-fields p { width: 100%; color: var(--checkout-muted); font-size: 10px; line-height: 1.35; font-weight: 560; }
+
+.methods { padding: 0 9px; }
+.payment-option, .payment-group summary {
+  display: grid; align-items: center; gap: 8px; min-height: 49px; padding: 5px 3px;
+  cursor: pointer; border-radius: 8px;
+}
+.payment-option { grid-template-columns: 58px minmax(0, 1fr) auto; }
+.payment-option img { display: block; width: 54px; height: 22px; object-fit: contain; }
+.payment-option:has(input:checked) { background: #edf5fd; }
+.payment-group { border-top: 1px solid #e4edf5; }
+.payment-group summary { grid-template-columns: 1fr 13px; list-style: none; }
+.payment-group summary::-webkit-details-marker { display: none; }
+.payment-group summary::after {
+  content: ""; width: 6px; height: 6px; margin: -3px 0 0 1px;
+  border: solid #376580; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.payment-group[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.payment-group summary:focus-visible { outline: 2px solid #4c8ebc; outline-offset: -1px; }
+.payment-options { padding-bottom: 5px; }
+.payment-options .payment-option { min-height: 38px; }
+.payment-options .payment-option + .payment-option { border-top: 1px solid #eaf0f5; }
+.methods strong, .methods small { display: block; }
+.methods strong { color: var(--checkout-ink); font-size: 13px; font-weight: 780; }
+.methods small { margin-top: 3px; color: var(--checkout-muted); font-size: 10px; font-weight: 550; }
+.methods input { width: 15px; height: 15px; accent-color: var(--checkout-blue); }
+
+.checkout-footer { z-index: 4; padding: 2px 12px 11px; }
+.checkout-paybar {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px;
+  padding: 8px 9px 8px 12px;
+  border: 1px solid #cfdfed; border-radius: 17px; background: #fff;
+  box-shadow: 0 7px 18px #132f491c;
+}
+.paybar-total { display: grid; gap: 2px; }
+.paybar-total span { color: var(--checkout-muted); font-size: 10px; font-weight: 650; }
+.paybar-total strong { color: var(--checkout-ink); font-size: 19px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.checkout-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 39px; padding: 6px 12px; border-radius: 10px;
+  background: var(--checkout-blue); color: white; font-size: 12px; font-weight: 800; white-space: nowrap;
+}
+.checkout-action span { font-size: 17px; line-height: 1; }
+.review-scrim { position: absolute; z-index: 13; inset: 0; background: #152d4780; }
+#gaming-checkout .checkout-review {
+  position: absolute; z-index: 14; inset: auto 10px 11px;
+  width: auto; max-width: none; margin: 0; padding: 17px 15px 13px;
+  border: 0; border-radius: 23px; background: #fff; color: var(--checkout-ink);
+  box-shadow: 0 16px 35px #112d4b40;
+}
+#gaming-checkout .checkout-review h2 { margin: 0 33px 5px 0; font-size: 20px; font-weight: 800; letter-spacing: -.025em; }
+.checkout-review h2:focus { outline: none; }
+#gaming-checkout .checkout-review p { margin: 0; color: var(--checkout-muted); font-size: 11px; font-weight: 600; }
+.review-details { margin: 10px 0 0; padding: 1px 9px; border: 1px solid var(--checkout-line); border-radius: 12px; background: #f7fafc; }
+.review-details div { display: flex; justify-content: space-between; gap: 9px; padding: 8px 0; font-size: 11px; }
+.review-details div + div { border-top: 1px solid #e3ecf4; }
+.review-details dt { color: var(--checkout-muted); font-weight: 620; }
+.review-details dd { margin: 0; text-align: right; font-weight: 750; overflow-wrap: anywhere; }
+.review-total { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 11px 0; font-size: 12px; font-weight: 750; }
+.review-total strong { font-size: 19px; font-weight: 800; }
+.checkout-review .checkout-action { width: 100%; }
+#gaming-checkout .checkout-review .review-note { margin: 6px 0 0; text-align: center; font-size: 9px; }
