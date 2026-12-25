@@ -1,11 +1,11 @@
 :root {
-  --web-content-width: 960px;
-  --web-gutter: clamp(12px, 3vw, 28px);
+  --app-width: 402px;
+  --app-gutter: 16px;
 }
 
 html[data-screen] { scrollbar-width: auto; }
 
-body:has(.stage), body:has(.discovery-layout) { background: var(--cbn-background); }
+body:has(.stage), body:has(.discovery-layout) { background: #e8edf3; }
 
 .stage, [data-screen] .stage {
   width: 100%;
@@ -19,8 +19,9 @@ body:has(.stage), body:has(.discovery-layout) { background: var(--cbn-background
 
 .stage > .phone, [data-screen] .stage > .phone {
   position: static;
-  flex: 1 1 360px;
+  flex: 0 1 var(--app-width);
   width: 100%;
+  max-width: var(--app-width);
   height: auto;
   padding: 0;
   border: 0;
@@ -28,6 +29,11 @@ body:has(.stage), body:has(.discovery-layout) { background: var(--cbn-background
   background: none;
   box-shadow: none;
   transform: none;
+}
+
+[data-screen] .stage > .phone, .discovery-layout {
+  width: min(100%, var(--app-width));
+  margin-inline: auto;
 }
 
 .stage .screen, .discovery-layout .display {
@@ -43,18 +49,17 @@ body:has(.stage), body:has(.discovery-layout) { background: var(--cbn-background
 .screen > :is(.page, .checkout-form, .activation-scroll, .actions),
 .discovery-layout .content {
   width: 100%;
-  max-width: var(--web-content-width);
   margin-inline: auto;
 }
 
 .screen > .page, .discovery-layout .content {
   flex: 1 0 auto;
-  padding-bottom: var(--web-gutter);
+  padding-bottom: var(--app-gutter);
 }
 
 .screen > :is(.brandbar, .subbar), .screen > .bottom-nav,
 .discovery-layout :is(header, .bottom-nav) {
-  padding-inline: max(var(--web-gutter), calc((100% - var(--web-content-width)) / 2));
+  padding-inline: var(--app-gutter);
 }
 
 .screen > .bottom-nav, .discovery-layout .bottom-nav {
@@ -63,41 +68,28 @@ body:has(.stage), body:has(.discovery-layout) { background: var(--cbn-background
 }
 
 .screen .brandbar { min-height: 58px; padding-block: 0; }
-.screen .toast { position: fixed; z-index: 12; }
+.screen .toast {
+  position: fixed;
+  inset-inline: max(var(--app-gutter), calc((100% - var(--app-width)) / 2 + var(--app-gutter)));
+  z-index: 12;
+}
 .screen .cbn-ad-backdrop:not([hidden]) {
   position: fixed;
   display: grid;
   place-items: center;
   overflow-y: auto;
-  padding: var(--web-gutter);
+  padding: var(--app-gutter);
 }
-.screen .cbn-ad { width: min(100%, 420px); }
+.screen .cbn-ad { width: min(100%, calc(var(--app-width) - 2 * var(--app-gutter))); }
 .screen .review-scrim { position: fixed; }
 #gaming-checkout .screen .checkout-review {
   position: fixed;
-  inset: auto var(--web-gutter) 12px;
-  max-width: 560px;
+  inset: auto var(--app-gutter) 12px;
+  max-width: calc(var(--app-width) - 2 * var(--app-gutter));
   max-height: calc(100dvh - 24px);
   margin-inline: auto;
   overflow: auto;
 }
 
-.discovery-layout .content { padding-inline: var(--web-gutter); }
+.discovery-layout .content { padding-inline: var(--app-gutter); }
 .discovery-layout header { padding-block: 8px; }
-
-@media (min-width: 700px) {
-  .screen .products {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .screen .product { min-height: 100px; }
-  .discovery-layout .content {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    align-content: start;
-  }
-
-  .discovery-layout .content > :not(.offer) { grid-column: 1 / -1; }
-}

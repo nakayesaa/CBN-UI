@@ -1,16 +1,19 @@
-html, body { background: #090909; }
+html, body { background: #161616; }
 
 .stage {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 1120px);
+  width: min(100%, 780px);
   min-width: 0;
   margin-inline: auto;
   padding: 0;
   gap: 0;
 }
 
-[data-single-home] .stage { grid-template-columns: minmax(0, 1fr); }
+[data-single-home] .stage {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 390px);
+}
 [data-single-home] .login-phone { display: none; }
 
 .stage > .phone {
@@ -47,5 +50,8 @@ html, body { background: #090909; }
 .login .login-body h1, .login .terms { white-space: normal; }
 
 @media (max-width: 740px) {
-  .stage { grid-template-columns: minmax(0, 1fr); }
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 390px);
+  }
 }
